@@ -1,0 +1,49 @@
+name: Book tennis court
+
+on:
+  schedule:
+    # 02:15 UTC = 10:15pm Halifax in winter, 11:15pm in summer.
+    # GitHub often starts scheduled jobs late, so the bot starts early
+    # and waits on its own until 12:04am Halifax time.
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = look only, book = really book"
+        required: true
+        default: "test"
+        type: choice
+        options: [test, book]
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: America/Halifax
+      CEPS_EMAIL: ${{ secrets.CEPS_EMAIL }}
+      CEPS_PASSWORD: ${{ secrets.CEPS_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Run the bot
+        run: python book_tennis.py ${{ github.event.inputs.mode == 'test' && 'test' || '' }}
+      - name: Show the log
+        if: always()
+        run: cat booking_log.txt || true
+      - name: Save log and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: booking-log
+          path: |
+            booking_log.txt
+            screenshots/
+          retention-days: 14
+          if-no-files-found: ignore
