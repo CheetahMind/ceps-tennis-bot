@@ -3,13 +3,14 @@ CEPS Louis-J.-Robichaud tennis auto-booker  (v2)
 
 Runs every night (GitHub Actions in the cloud, or the laptop's scheduled task). It:
   1. signs in with the email/password in settings.txt (only this file knows them)
-  2. waits until 12:04am, when the new day opens
+  2. from just before midnight, watches every 15 seconds for the new day to open
+     and logs the exact time it appeared
   3. checks every open day (newest first) on Tennis 1, 2 and 3, skipping days
      you already have a booking on
   4. books the earliest 2-hour block (two back-to-back slots, same court) inside
      your window, or 1 hour if no 2-hour block is free
        Mon-Fri: 5pm-8pm   Sat/Sun: 10am-8pm
-  5. keeps retrying the newest day for 15 minutes if nothing is free yet
+  5. keeps watching/retrying the newest day for 30 minutes if nothing is free yet
   6. writes what happened to booking_log.txt (+ screenshots folder)
 
 If the site ever shows its "Please Verify" robot-check box, the script does NOT
@@ -32,9 +33,9 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 # Settings you might want to change
 # ----------------------------------------------------------------------------
 DAYS_AHEAD = 2                  # the site opens bookings 2 days after today
-RELEASE_TIME = dt.time(0, 4)    # new day appears at 12:04am
-KEEP_TRYING_MINUTES = 15        # retry this long after release
-RETRY_EVERY_SECONDS = 20
+RELEASE_TIME = dt.time(0, 0)    # start watching at midnight; books the moment the new day appears
+KEEP_TRYING_MINUTES = 30        # keep watching/retrying this long after midnight
+RETRY_EVERY_SECONDS = 15
 HUMAN_WAIT_MINUTES = 10         # how long to wait for you if a robot check shows up
 # Allowed playing window for each day (a slot must start and end inside it)
 WINDOWS = {
@@ -325,6 +326,10 @@ def robot_check_showing(page):
         return False
 
 
+NEWEST_DAY = None
+NEWEST_SEEN = None
+
+
 def handle_day(page, day, email, password, test_mode):
     """Returns True when this day is done (booked now, or already had a booking)."""
     label = f"{DAYS[day.weekday()]} {date_text(day)}"
@@ -332,6 +337,10 @@ def handle_day(page, day, email, password, test_mode):
     if not pick_date(page, day):
         log(f"{label}: not open yet")
         return False
+    global NEWEST_SEEN
+    if NEWEST_SEEN is False and day == NEWEST_DAY:
+        NEWEST_SEEN = True
+        log(f"*** {label} opened for booking (seen at {dt.datetime.now():%H:%M:%S})")
     lo, hi = window_for(day)
     log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
     status, plan = scan_day(page, day)
@@ -369,10 +378,12 @@ def main():
 
     now = dt.datetime.now()
     base_day = now.date() + dt.timedelta(days=1) if now.hour >= 22 else now.date()
-    release = dt.datetime.combine(base_day, RELEASE_TIME)
+    release = dt.datetime.combine(base_day, RELEASE_TIME) - dt.timedelta(seconds=30)
     nightly = (not test_mode) and (now.hour >= 22 or (now.hour == 0 and now.minute < 30))
     # newest day first (it just opened), then the earlier ones
     days = [base_day + dt.timedelta(days=k) for k in range(DAYS_AHEAD, -1, -1)]
+    global NEWEST_DAY, NEWEST_SEEN
+    NEWEST_DAY, NEWEST_SEEN = days[0], (False if nightly else None)
 
     log("=" * 60)
     log(f"{'TEST RUN (will not book)' if test_mode else 'Booking run'}: checking "
@@ -388,7 +399,7 @@ def main():
             login(page, email, password)
             if nightly and dt.datetime.now() < release:
                 wait = (release - dt.datetime.now()).total_seconds() + 3
-                log(f"Waiting {int(wait)}s for the 12:04am release...")
+                log(f"Waiting {int(wait)}s until just before midnight...")
                 time.sleep(max(0, wait))
                 login(page, email, password)
 
