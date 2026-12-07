@@ -376,10 +376,29 @@ def main():
     s = read_settings()
     email, password = s["EMAIL"], s["PASSWORD"]
 
+    import os
     now = dt.datetime.now()
-    base_day = now.date() + dt.timedelta(days=1) if now.hour >= 22 else now.date()
+    # an evening start means "wait for midnight" - but only for scheduled runs,
+    # so a manual "book" run in the afternoon books straight away
+    evening = now.hour >= 12 and os.environ.get("GITHUB_EVENT_NAME", "schedule") == "schedule"
+    base_day = now.date() + dt.timedelta(days=1) if evening else now.date()
     release = dt.datetime.combine(base_day, RELEASE_TIME) - dt.timedelta(seconds=30)
-    nightly = (not test_mode) and (now.hour >= 22 or (now.hour == 0 and now.minute < 30))
+    nightly = (not test_mode) and (evening or (now.hour == 0 and now.minute < 30))
+    # the night this run belongs to = the date right after midnight
+    report_name = None if test_mode else (base_day.isoformat() if nightly else now.date().isoformat())
+    scheduled = os.environ.get("CI") and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    if scheduled:
+        # GitHub starts several copies each evening (its timing is unreliable);
+        # only the first one does the work.
+        if (HERE / "reports" / f"{report_name}.md").exists():
+            print(f"Tonight ({report_name}) was already handled by an earlier run - nothing to do.")
+            return 0
+        if nightly and (release - now).total_seconds() > 5 * 3600:
+            print("Too early to start waiting - a later scheduled run will handle tonight.")
+            return 0
+    (HERE / "run_info.txt").write_text(
+        f"type={'nightly' if nightly else ('test' if test_mode else 'daytime')}\n"
+        f"report={report_name or ''}\nstarted={now:%Y-%m-%d %H:%M:%S}\n", encoding="utf-8")
     # newest day first (it just opened), then the earlier ones
     days = [base_day + dt.timedelta(days=k) for k in range(DAYS_AHEAD, -1, -1)]
     global NEWEST_DAY, NEWEST_SEEN
