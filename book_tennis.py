@@ -372,21 +372,24 @@ def handle_day(page, day, email, password, test_mode):
 
 # ------------------------------------------------------------------- main ---
 def main():
-    test_mode = len(sys.argv) > 1 and sys.argv[1].lower() == "test"
+    mode = sys.argv[1].lower() if len(sys.argv) > 1 else ""
+    test_mode = mode == "test"
+    midnight_mode = mode == "midnight"   # started by the 11pm alarm: wait for midnight
     s = read_settings()
     email, password = s["EMAIL"], s["PASSWORD"]
 
     import os
     now = dt.datetime.now()
-    # an evening start means "wait for midnight" - but only for scheduled runs,
-    # so a manual "book" run in the afternoon books straight away
-    evening = now.hour >= 12 and os.environ.get("GITHUB_EVENT_NAME", "schedule") == "schedule"
+    # an evening start means "wait for midnight" - for scheduled runs and the 11pm
+    # alarm; a manual "book" run books straight away
+    evening = now.hour >= 12 and (midnight_mode or
+                                  os.environ.get("GITHUB_EVENT_NAME", "schedule") == "schedule")
     base_day = now.date() + dt.timedelta(days=1) if evening else now.date()
     release = dt.datetime.combine(base_day, RELEASE_TIME) - dt.timedelta(seconds=30)
     nightly = (not test_mode) and (evening or (now.hour == 0 and now.minute < 30))
     # the night this run belongs to = the date right after midnight
     report_name = None if test_mode else (base_day.isoformat() if nightly else now.date().isoformat())
-    scheduled = os.environ.get("CI") and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    scheduled = os.environ.get("CI") and (midnight_mode or os.environ.get("GITHUB_EVENT_NAME") == "schedule")
     if scheduled:
         # GitHub starts several copies each evening (its timing is unreliable);
         # only the first one does the work.
