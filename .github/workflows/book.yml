@@ -6,6 +6,8 @@ on:
     # start several times through the evening (times are UTC; Halifax is UTC-4 in
     # winter, UTC-3 in summer). The first copy that starts waits until midnight
     # Halifax time and does the booking; later copies see tonight's report and stop.
+    # The main trigger is an outside alarm (cron-job.org) that starts the
+    # "midnight" mode at 11pm every night; these schedules are only a backup.
     - cron: "30 23 * * *"
     - cron: "30 0 * * *"
     - cron: "30 1 * * *"
@@ -14,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = look only, book = really book"
+        description: "midnight = wait for midnight then book, book = book now, test = look only"
         required: true
         default: "test"
         type: choice
-        options: [test, book]
+        options: [test, book, midnight]
 
 # never two copies at once: a later copy waits until the earlier one is finished
 concurrency:
@@ -46,7 +48,7 @@ jobs:
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
       - name: Run the bot
-        run: python book_tennis.py ${{ github.event.inputs.mode == 'test' && 'test' || '' }}
+        run: python book_tennis.py ${{ github.event.inputs.mode }}
       - name: Write the review report
         if: always()
         run: python report.py >> "$GITHUB_STEP_SUMMARY"
