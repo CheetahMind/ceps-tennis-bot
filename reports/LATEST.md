@@ -1,4 +1,4 @@
-# Tennis bot report - 2026-12-09
+# Tennis bot report - 2026-12-10
 
 **➖ Nothing booked**  
 **Review:** Looks fine
@@ -6,13 +6,13 @@
 | | |
 |---|---|
 | Run type | nightly |
-| Started | 2026-12-08 23:00:43 (Halifax) |
-| Finished | 00:29:51 (89 min) |
+| Started | 2026-12-09 23:00:35 (Halifax) |
+| Finished | 00:29:43 (89 min) |
 | Signed in | yes |
-| New day seen at | 00:04:47 |
-| Checks before it opened | 10 |
-| Passes | 56 |
-| Full run | [open on GitHub](https://github.com/CheetahMind/ceps-tennis-bot/actions/runs/48217481941) |
+| New day seen at | 00:03:10 |
+| Checks before it opened | 21 |
+| Passes | 120 |
+| Full run | [open on GitHub](https://github.com/CheetahMind/ceps-tennis-bot/actions/runs/48460960150) |
 
 ## Problems
 
@@ -21,882 +21,1886 @@
 ## Notes
 
 - Started on time (23:00), before midnight.
-- CEPS released the new day at about **00:04:47** (first seen).
-- No free slots in your window on: Friday Dec 11, 2026, Thursday Dec 10, 2026, Wednesday Dec 9, 2026 (on many weekdays CEPS lists no tennis after mid-afternoon).
+- CEPS released the new day at about **00:03:10** (first seen).
+- No free slots in your window on: Saturday Dec 12, 2026, Friday Dec 11, 2026, Thursday Dec 10, 2026 (on many weekdays CEPS lists no tennis after mid-afternoon).
 
 ## Days checked
 
 | Day | Window | Free slots per court | Result |
 |---|---|---|---|
+| Saturday Dec 12, 2026 | 10:00am-8:00pm | 1: 0, 2: 0, 3: 0 | nothing free in window |
 | Friday Dec 11, 2026 | 5:00pm-8:00pm | 1: 0, 2: 0, 3: 0 | nothing free in window |
 | Thursday Dec 10, 2026 | 5:00pm-8:00pm | 1: 0, 2: 0, 3: 0 | nothing free in window |
-| Wednesday Dec 9, 2026 | 5:00pm-8:00pm | 1: 0, 2: 0, 3: 0 | nothing free in window |
 
 <details><summary>Full log</summary>
 
 ```
-2026-12-08 23:00:43  ============================================================
-2026-12-08 23:00:43  Booking run: checking Dec 11, 2026, Dec 10, 2026, Dec 9, 2026
-2026-12-08 23:00:49  Signed in.
-2026-12-08 23:00:49  Waiting 3523s until just before midnight...
-2026-12-08 23:59:36  Signed in.
-2026-12-08 23:59:36  --- pass 1
-2026-12-08 23:59:39  Friday Dec 11, 2026: not open yet
-2026-12-08 23:59:43  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-08 23:59:43    Tennis 1: 0 free slot(s) in your window
-2026-12-08 23:59:44    Tennis 2: 0 free slot(s) in your window
-2026-12-08 23:59:45    Tennis 3: 0 free slot(s) in your window
-2026-12-08 23:59:45    nothing free in your window
-2026-12-08 23:59:49  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-08 23:59:49    Tennis 1: 0 free slot(s) in your window
-2026-12-08 23:59:50    Tennis 2: 0 free slot(s) in your window
-2026-12-08 23:59:51    Tennis 3: 0 free slot(s) in your window
-2026-12-08 23:59:51    nothing free in your window
-2026-12-09 00:00:06  --- pass 2
-2026-12-09 00:00:09  Friday Dec 11, 2026: not open yet
-2026-12-09 00:00:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:00:13    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:00:15    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:00:16    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:00:16    nothing free in your window
-2026-12-09 00:00:20  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:00:20    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:00:21    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:00:23    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:00:23    nothing free in your window
-2026-12-09 00:00:38  --- pass 3
-2026-12-09 00:00:40  Friday Dec 11, 2026: not open yet
-2026-12-09 00:00:44  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:00:44    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:00:46    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:00:47    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:00:47    nothing free in your window
-2026-12-09 00:00:51  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:00:51    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:00:52    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:00:53    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:00:53    nothing free in your window
-2026-12-09 00:01:08  --- pass 4
-2026-12-09 00:01:11  Friday Dec 11, 2026: not open yet
-2026-12-09 00:01:15  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:01:15    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:01:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:01:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:01:18    nothing free in your window
-2026-12-09 00:01:22  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:01:22    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:01:23    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:01:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:01:24    nothing free in your window
-2026-12-09 00:01:39  --- pass 5
-2026-12-09 00:01:42  Friday Dec 11, 2026: not open yet
-2026-12-09 00:01:46  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:01:46    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:01:47    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:01:48    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:01:48    nothing free in your window
-2026-12-09 00:01:52  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:01:52    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:01:53    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:01:54    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:01:54    nothing free in your window
-2026-12-09 00:02:09  --- pass 6
-2026-12-09 00:02:12  Friday Dec 11, 2026: not open yet
-2026-12-09 00:02:16  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:02:16    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:02:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:02:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:02:18    nothing free in your window
-2026-12-09 00:02:22  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:02:22    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:02:23    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:02:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:02:24    nothing free in your window
-2026-12-09 00:02:39  --- pass 7
-2026-12-09 00:02:42  Friday Dec 11, 2026: not open yet
-2026-12-09 00:02:46  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:02:46    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:02:47    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:02:49    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:02:49    nothing free in your window
-2026-12-09 00:02:53  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:02:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:02:54    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:02:55    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:02:55    nothing free in your window
-2026-12-09 00:03:10  --- pass 8
-2026-12-09 00:03:13  Friday Dec 11, 2026: not open yet
-2026-12-09 00:03:17  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:03:17    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:03:18    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:03:19    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:03:19    nothing free in your window
-2026-12-09 00:03:23  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:03:23    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:03:24    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:03:25    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:03:25    nothing free in your window
-2026-12-09 00:03:40  --- pass 9
-2026-12-09 00:03:43  Friday Dec 11, 2026: not open yet
-2026-12-09 00:03:47  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:03:47    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:03:48    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:03:49    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:03:49    nothing free in your window
-2026-12-09 00:03:53  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:03:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:03:55    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:03:56    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:03:56    nothing free in your window
-2026-12-09 00:04:11  --- pass 10
-2026-12-09 00:04:14  Friday Dec 11, 2026: not open yet
-2026-12-09 00:04:18  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:04:18    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:04:19    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:04:20    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:04:20    nothing free in your window
-2026-12-09 00:04:25  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:04:25    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:04:26    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:04:27    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:04:27    nothing free in your window
-2026-12-09 00:04:42  --- pass 11
-2026-12-09 00:04:47  *** Friday Dec 11, 2026 opened for booking (seen at 00:04:47)
-2026-12-09 00:04:47  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:04:47    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:04:48    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:04:49    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:04:49    nothing free in your window
-2026-12-09 00:04:53  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:04:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:04:54    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:04:55    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:04:55    nothing free in your window
-2026-12-09 00:04:59  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:04:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:05:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:05:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:05:01    nothing free in your window
-2026-12-09 00:05:16  --- pass 12
-2026-12-09 00:05:20  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:05:20    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:05:22    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:05:23    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:05:23    nothing free in your window
-2026-12-09 00:05:26  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:05:26    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:05:28    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:05:29    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:05:29    nothing free in your window
-2026-12-09 00:05:32  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:05:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:05:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:05:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:05:34    nothing free in your window
-2026-12-09 00:05:49  --- pass 13
-2026-12-09 00:05:53  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:05:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:05:55    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:05:56    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:05:56    nothing free in your window
-2026-12-09 00:06:00  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:06:00    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:06:01    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:06:02    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:06:02    nothing free in your window
-2026-12-09 00:06:05  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:06:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:06:07    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:06:08    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:06:08    nothing free in your window
-2026-12-09 00:06:23  --- pass 14
-2026-12-09 00:06:27  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:06:27    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:06:28    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:06:30    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:06:30    nothing free in your window
-2026-12-09 00:06:33  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:06:33    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:06:35    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:06:36    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:06:36    nothing free in your window
-2026-12-09 00:06:38  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:06:38    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:06:40    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:06:41    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:06:41    nothing free in your window
-2026-12-09 00:06:56  --- pass 15
-2026-12-09 00:07:00  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:00    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:02    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:03    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:03    nothing free in your window
-2026-12-09 00:07:06  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:06    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:08    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:09    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:09    nothing free in your window
-2026-12-09 00:07:11  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:11    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:12    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:14    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:14    nothing free in your window
-2026-12-09 00:07:29  --- pass 16
-2026-12-09 00:07:32  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:34    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:35    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:35    nothing free in your window
-2026-12-09 00:07:39  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:39    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:41    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:42    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:42    nothing free in your window
-2026-12-09 00:07:45  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:07:45    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:07:46    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:07:47    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:07:47    nothing free in your window
-2026-12-09 00:08:02  --- pass 17
-2026-12-09 00:08:07  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:07    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:08    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:09    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:09    nothing free in your window
-2026-12-09 00:08:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:13    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:14    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:16    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:16    nothing free in your window
-2026-12-09 00:08:19  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:19    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:20    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:21    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:21    nothing free in your window
-2026-12-09 00:08:36  --- pass 18
-2026-12-09 00:08:40  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:40    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:41    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:42    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:42    nothing free in your window
-2026-12-09 00:08:46  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:46    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:48    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:49    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:49    nothing free in your window
-2026-12-09 00:08:51  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:08:51    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:08:53    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:08:54    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:08:54    nothing free in your window
-2026-12-09 00:09:09  --- pass 19
-2026-12-09 00:09:13  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:13    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:14    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:09:16    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:09:16    nothing free in your window
-2026-12-09 00:09:19  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:19    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:20    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:09:21    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:09:21    nothing free in your window
-2026-12-09 00:09:24  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:24    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:25    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:09:26    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:09:26    nothing free in your window
-2026-12-09 00:09:41  --- pass 20
-2026-12-09 00:09:45  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:45    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:47    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:09:48    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:09:48    nothing free in your window
-2026-12-09 00:09:52  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:52    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:53    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:09:54    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:09:54    nothing free in your window
-2026-12-09 00:09:57  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:09:57    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:09:58    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:10:00    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:10:00    nothing free in your window
-2026-12-09 00:10:15  --- pass 21
-2026-12-09 00:10:19  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:10:19    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:10:21    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:10:22    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:10:22    nothing free in your window
-2026-12-09 00:10:26  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:10:26    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:10:27    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:10:28    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:10:28    nothing free in your window
-2026-12-09 00:10:31  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:10:31    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:10:32    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:10:33    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:10:33    nothing free in your window
-2026-12-09 00:10:48  --- pass 22
-2026-12-09 00:10:52  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:10:52    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:10:53    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:10:55    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:10:55    nothing free in your window
-2026-12-09 00:10:59  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:10:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:11:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:11:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:11:01    nothing free in your window
-2026-12-09 00:11:04  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:11:04    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:11:05    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:11:06    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:11:06    nothing free in your window
-2026-12-09 00:11:21  --- pass 23
-2026-12-09 00:11:25  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:11:25    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:11:27    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:11:28    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:11:28    nothing free in your window
-2026-12-09 00:11:32  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:11:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:11:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:11:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:11:34    nothing free in your window
-2026-12-09 00:11:37  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:11:37    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:11:39    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:11:40    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:11:40    nothing free in your window
-2026-12-09 00:11:55  --- pass 24
-2026-12-09 00:11:59  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:11:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:01    nothing free in your window
-2026-12-09 00:12:05  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:12:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:08    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:08    nothing free in your window
-2026-12-09 00:12:10  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:12:10    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:11    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:13    nothing free in your window
-2026-12-09 00:12:28  --- pass 25
-2026-12-09 00:12:32  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:12:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:34    nothing free in your window
-2026-12-09 00:12:38  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:12:38    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:39    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:40    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:40    nothing free in your window
-2026-12-09 00:12:43  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:12:43    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:12:44    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:12:45    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:12:45    nothing free in your window
-2026-12-09 00:13:00  --- pass 26
-2026-12-09 00:13:04  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:04    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:05    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:07    nothing free in your window
-2026-12-09 00:13:11  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:11    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:12    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:13    nothing free in your window
-2026-12-09 00:13:16  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:16    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:18    nothing free in your window
-2026-12-09 00:13:33  --- pass 27
-2026-12-09 00:13:38  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:38    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:40    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:41    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:41    nothing free in your window
-2026-12-09 00:13:44  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:44    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:46    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:47    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:47    nothing free in your window
-2026-12-09 00:13:50  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:13:50    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:13:51    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:13:52    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:13:52    nothing free in your window
-2026-12-09 00:14:07  --- pass 28
-2026-12-09 00:14:11  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:11    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:13    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:14    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:14    nothing free in your window
-2026-12-09 00:14:18  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:18    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:19    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:20    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:20    nothing free in your window
-2026-12-09 00:14:23  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:23    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:24    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:25    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:25    nothing free in your window
-2026-12-09 00:14:40  --- pass 29
-2026-12-09 00:14:44  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:44    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:45    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:46    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:46    nothing free in your window
-2026-12-09 00:14:50  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:50    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:51    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:52    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:52    nothing free in your window
-2026-12-09 00:14:55  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:14:55    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:14:56    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:14:58    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:14:58    nothing free in your window
-2026-12-09 00:15:13  --- pass 30
-2026-12-09 00:15:17  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:15:17    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:15:18    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:15:19    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:15:19    nothing free in your window
-2026-12-09 00:15:23  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:15:23    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:15:25    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:15:26    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:15:26    nothing free in your window
-2026-12-09 00:15:29  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:15:29    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:15:30    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:15:31    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:15:31    nothing free in your window
-2026-12-09 00:15:46  --- pass 31
-2026-12-09 00:15:50  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:15:50    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:15:51    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:15:52    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:15:52    nothing free in your window
-2026-12-09 00:15:57  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:15:57    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:15:58    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:15:59    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:15:59    nothing free in your window
-2026-12-09 00:16:02  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:16:02    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:16:04    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:16:05    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:16:05    nothing free in your window
-2026-12-09 00:16:20  --- pass 32
-2026-12-09 00:16:24  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:16:24    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:16:25    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:16:26    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:16:26    nothing free in your window
-2026-12-09 00:16:30  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:16:30    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:16:32    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:16:33    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:16:33    nothing free in your window
-2026-12-09 00:16:36  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:16:36    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:16:37    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:16:38    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:16:38    nothing free in your window
-2026-12-09 00:16:53  --- pass 33
-2026-12-09 00:16:59  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:16:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:01    nothing free in your window
-2026-12-09 00:17:05  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:17:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:07    nothing free in your window
-2026-12-09 00:17:10  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:17:10    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:11    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:12    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:12    nothing free in your window
-2026-12-09 00:17:27  --- pass 34
-2026-12-09 00:17:32  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:17:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:35    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:35    nothing free in your window
-2026-12-09 00:17:38  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:17:38    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:40    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:41    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:41    nothing free in your window
-2026-12-09 00:17:43  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:17:43    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:17:44    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:17:46    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:17:46    nothing free in your window
-2026-12-09 00:18:01  --- pass 35
-2026-12-09 00:18:04  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:04    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:07    nothing free in your window
-2026-12-09 00:18:10  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:10    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:12    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:13    nothing free in your window
-2026-12-09 00:18:15  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:15    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:18    nothing free in your window
-2026-12-09 00:18:33  --- pass 36
-2026-12-09 00:18:37  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:37    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:38    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:39    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:39    nothing free in your window
-2026-12-09 00:18:43  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:43    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:44    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:46    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:46    nothing free in your window
-2026-12-09 00:18:49  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:18:49    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:18:50    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:18:51    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:18:51    nothing free in your window
-2026-12-09 00:19:06  --- pass 37
-2026-12-09 00:19:10  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:10    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:12    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:13    nothing free in your window
-2026-12-09 00:19:17  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:17    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:18    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:19    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:19    nothing free in your window
-2026-12-09 00:19:22  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:22    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:23    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:24    nothing free in your window
-2026-12-09 00:19:39  --- pass 38
-2026-12-09 00:19:43  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:43    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:44    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:46    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:46    nothing free in your window
-2026-12-09 00:19:49  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:49    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:51    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:52    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:52    nothing free in your window
-2026-12-09 00:19:55  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:19:55    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:19:56    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:19:57    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:19:57    nothing free in your window
-2026-12-09 00:20:12  --- pass 39
-2026-12-09 00:20:16  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:20:16    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:20:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:20:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:20:18    nothing free in your window
-2026-12-09 00:20:22  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:20:22    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:20:23    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:20:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:20:24    nothing free in your window
-2026-12-09 00:20:27  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:20:27    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:20:28    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:20:29    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:20:29    nothing free in your window
-2026-12-09 00:20:44  --- pass 40
-2026-12-09 00:20:48  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:20:48    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:20:50    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:20:51    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:20:51    nothing free in your window
-2026-12-09 00:20:55  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:20:55    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:20:56    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:20:57    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:20:57    nothing free in your window
-2026-12-09 00:21:00  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:21:00    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:21:01    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:21:02    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:21:02    nothing free in your window
-2026-12-09 00:21:17  --- pass 41
-2026-12-09 00:21:21  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:21:21    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:21:23    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:21:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:21:24    nothing free in your window
-2026-12-09 00:21:27  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:21:27    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:21:29    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:21:30    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:21:30    nothing free in your window
-2026-12-09 00:21:33  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:21:33    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:21:34    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:21:35    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:21:35    nothing free in your window
-2026-12-09 00:21:50  --- pass 42
-2026-12-09 00:21:54  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:21:54    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:21:55    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:21:57    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:21:57    nothing free in your window
-2026-12-09 00:22:01  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:22:01    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:22:02    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:22:03    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:22:03    nothing free in your window
-2026-12-09 00:22:05  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:22:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:22:07    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:22:08    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:22:08    nothing free in your window
-2026-12-09 00:22:23  --- pass 43
-2026-12-09 00:22:27  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:22:27    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:22:28    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:22:29    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:22:29    nothing free in your window
-2026-12-09 00:22:34  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:22:34    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:22:35    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:22:36    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:22:36    nothing free in your window
-2026-12-09 00:22:39  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:22:39    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:22:40    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:22:42    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:22:42    nothing free in your window
-2026-12-09 00:22:57  --- pass 44
-2026-12-09 00:23:00  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:00    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:02    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:03    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:03    nothing free in your window
-2026-12-09 00:23:06  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:06    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:08    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:09    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:09    nothing free in your window
-2026-12-09 00:23:11  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:11    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:13    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:14    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:14    nothing free in your window
-2026-12-09 00:23:29  --- pass 45
-2026-12-09 00:23:33  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:33    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:34    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:35    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:35    nothing free in your window
-2026-12-09 00:23:40  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:40    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:41    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:42    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:42    nothing free in your window
-2026-12-09 00:23:45  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:23:45    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:23:46    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:23:47    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:23:47    nothing free in your window
-2026-12-09 00:24:02  --- pass 46
-2026-12-09 00:24:07  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:07    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:08    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:09    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:09    nothing free in your window
-2026-12-09 00:24:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:13    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:14    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:15    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:15    nothing free in your window
-2026-12-09 00:24:18  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:18    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:19    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:21    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:21    nothing free in your window
-2026-12-09 00:24:36  --- pass 47
-2026-12-09 00:24:40  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:40    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:42    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:43    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:43    nothing free in your window
-2026-12-09 00:24:48  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:48    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:49    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:50    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:50    nothing free in your window
-2026-12-09 00:24:53  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:24:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:24:54    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:24:55    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:24:55    nothing free in your window
-2026-12-09 00:25:10  --- pass 48
-2026-12-09 00:25:15  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:15    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:25:16    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:25:17    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:25:17    nothing free in your window
-2026-12-09 00:25:21  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:21    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:25:22    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:25:24    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:25:24    nothing free in your window
-2026-12-09 00:25:26  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:26    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:25:27    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:25:28    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:25:28    nothing free in your window
-2026-12-09 00:25:43  --- pass 49
-2026-12-09 00:25:48  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:48    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:25:49    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:25:50    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:25:50    nothing free in your window
-2026-12-09 00:25:54  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:54    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:25:55    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:25:56    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:25:56    nothing free in your window
-2026-12-09 00:25:59  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:25:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:26:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:26:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:26:01    nothing free in your window
-2026-12-09 00:26:16  --- pass 50
-2026-12-09 00:26:20  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:26:20    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:26:21    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:26:22    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:26:22    nothing free in your window
-2026-12-09 00:26:26  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:26:26    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:26:27    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:26:28    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:26:28    nothing free in your window
-2026-12-09 00:26:31  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:26:31    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:26:32    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:26:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:26:34    nothing free in your window
-2026-12-09 00:26:49  --- pass 51
-2026-12-09 00:26:53  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:26:53    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:26:54    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:26:55    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:26:55    nothing free in your window
-2026-12-09 00:26:59  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:26:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:27:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:27:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:27:01    nothing free in your window
-2026-12-09 00:27:04  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:27:04    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:27:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:27:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:27:07    nothing free in your window
-2026-12-09 00:27:22  --- pass 52
-2026-12-09 00:27:26  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:27:26    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:27:27    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:27:28    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:27:28    nothing free in your window
-2026-12-09 00:27:32  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:27:32    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:27:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:27:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:27:34    nothing free in your window
-2026-12-09 00:27:37  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:27:37    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:27:38    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:27:39    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:27:39    nothing free in your window
-2026-12-09 00:27:54  --- pass 53
-2026-12-09 00:27:59  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:27:59    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:00    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:01    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:01    nothing free in your window
-2026-12-09 00:28:05  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:28:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:07    nothing free in your window
-2026-12-09 00:28:10  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:28:10    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:11    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:13    nothing free in your window
-2026-12-09 00:28:28  --- pass 54
-2026-12-09 00:28:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:28:31    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:33    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:34    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:34    nothing free in your window
-2026-12-09 00:28:38  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:28:38    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:39    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:40    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:40    nothing free in your window
-2026-12-09 00:28:43  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:28:43    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:28:44    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:28:45    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:28:45    nothing free in your window
-2026-12-09 00:29:00  --- pass 55
-2026-12-09 00:29:05  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:05    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:06    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:07    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:07    nothing free in your window
-2026-12-09 00:29:11  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:11    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:12    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:13    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:13    nothing free in your window
-2026-12-09 00:29:16  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:16    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:17    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:18    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:18    nothing free in your window
-2026-12-09 00:29:33  --- pass 56
-2026-12-09 00:29:37  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:37    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:38    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:40    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:40    nothing free in your window
-2026-12-09 00:29:44  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:44    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:45    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:46    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:46    nothing free in your window
-2026-12-09 00:29:49  Wednesday Dec 9, 2026 (window 5:00pm-8:00pm):
-2026-12-09 00:29:49    Tennis 1: 0 free slot(s) in your window
-2026-12-09 00:29:50    Tennis 2: 0 free slot(s) in your window
-2026-12-09 00:29:51    Tennis 3: 0 free slot(s) in your window
-2026-12-09 00:29:51    nothing free in your window
-2026-12-09 00:29:51  Finished.
+2026-12-09 23:00:35  ============================================================
+2026-12-09 23:00:35  Booking run: checking Dec 12, 2026, Dec 11, 2026, Dec 10, 2026
+2026-12-09 23:00:35  Fast mode: on (sends the tennis page's own requests; click-through is the backup)
+2026-12-09 23:00:40  Signed in.
+2026-12-09 23:00:40  Waiting 3532s until just before midnight...
+2026-12-09 23:59:36  Signed in.
+2026-12-09 23:59:36  --- pass 1
+2026-12-09 23:59:38  Saturday Dec 12, 2026: not open yet
+2026-12-09 23:59:46  --- pass 15
+2026-12-09 23:59:48  Saturday Dec 12, 2026: not open yet
+2026-12-09 23:59:56  --- pass 33
+2026-12-09 23:59:59  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:06  --- pass 49
+2026-12-10 00:00:09  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:16  --- pass 67
+2026-12-10 00:00:19  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:26  --- pass 85
+2026-12-10 00:00:29  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:37  --- pass 103
+2026-12-10 00:00:40  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:47  --- pass 121
+2026-12-10 00:00:50  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:00:57  --- pass 139
+2026-12-10 00:01:00  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:07  --- pass 157
+2026-12-10 00:01:10  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:18  --- pass 175
+2026-12-10 00:01:20  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:28  --- pass 193
+2026-12-10 00:01:31  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:38  --- pass 210
+2026-12-10 00:01:41  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:48  --- pass 228
+2026-12-10 00:01:51  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:01:58  --- pass 246
+2026-12-10 00:02:01  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:02:08  --- pass 264
+2026-12-10 00:02:11  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:02:19  --- pass 282
+2026-12-10 00:02:21  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:02:29  --- pass 300
+2026-12-10 00:02:32  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:02:39  --- pass 318
+2026-12-10 00:02:42  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:02:49  --- pass 336
+2026-12-10 00:02:52  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:03:00  --- pass 354
+2026-12-10 00:03:02  Saturday Dec 12, 2026: not open yet
+2026-12-10 00:03:10  --- pass 372
+2026-12-10 00:03:10  *** Saturday Dec 12, 2026 opened for booking (seen at 00:03:10.986, after 373 quick checks)
+2026-12-10 00:03:11  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:11    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:11    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:11    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:11    (fast mode: all 3 courts read at once in 82 ms)
+2026-12-10 00:03:11    nothing free in your window
+2026-12-10 00:03:12  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:12    (fast mode: all 3 courts read at once in 556 ms)
+2026-12-10 00:03:12    nothing free in your window
+2026-12-10 00:03:20  --- pass 379
+2026-12-10 00:03:23  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:23    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:23    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:23    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:23    (fast mode: all 3 courts read at once in 559 ms)
+2026-12-10 00:03:23    nothing free in your window
+2026-12-10 00:03:31  --- pass 386
+2026-12-10 00:03:34  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:34    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:34    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:34    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:34    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:03:34    nothing free in your window
+2026-12-10 00:03:42  --- pass 394
+2026-12-10 00:03:44  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:44    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:44    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:44    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:44    (fast mode: all 3 courts read at once in 552 ms)
+2026-12-10 00:03:44    nothing free in your window
+2026-12-10 00:03:52  --- pass 401
+2026-12-10 00:03:54  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:03:54    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:54    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:03:54    (fast mode: all 3 courts read at once in 557 ms)
+2026-12-10 00:03:54    nothing free in your window
+2026-12-10 00:04:03  --- pass 409
+2026-12-10 00:04:06  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:04:06    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:06    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:06    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:06    (fast mode: all 3 courts read at once in 545 ms)
+2026-12-10 00:04:06    nothing free in your window
+2026-12-10 00:04:11  --- pass 415
+2026-12-10 00:04:12  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:04:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    (fast mode: all 3 courts read at once in 606 ms)
+2026-12-10 00:04:12    nothing free in your window
+2026-12-10 00:04:12  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    (fast mode: all 3 courts read at once in 555 ms)
+2026-12-10 00:04:12    nothing free in your window
+2026-12-10 00:04:12  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:12    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:04:12    nothing free in your window
+2026-12-10 00:04:27  --- pass 416
+2026-12-10 00:04:28  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:04:28    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    (fast mode: all 3 courts read at once in 83 ms)
+2026-12-10 00:04:28    nothing free in your window
+2026-12-10 00:04:28  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:28    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:04:28    nothing free in your window
+2026-12-10 00:04:28  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:28    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:28    (fast mode: all 3 courts read at once in 117 ms)
+2026-12-10 00:04:28    nothing free in your window
+2026-12-10 00:04:43  --- pass 417
+2026-12-10 00:04:44  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:04:44    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    (fast mode: all 3 courts read at once in 560 ms)
+2026-12-10 00:04:44    nothing free in your window
+2026-12-10 00:04:44  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:44    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:44    (fast mode: all 3 courts read at once in 558 ms)
+2026-12-10 00:04:44    nothing free in your window
+2026-12-10 00:04:45  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:04:45    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:45    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:45    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:04:45    (fast mode: all 3 courts read at once in 547 ms)
+2026-12-10 00:04:45    nothing free in your window
+2026-12-10 00:05:00  --- pass 418
+2026-12-10 00:05:00  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:05:00    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:00    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:00    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:00    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:05:00    nothing free in your window
+2026-12-10 00:05:01  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:01    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:01    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:01    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:01    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:05:01    nothing free in your window
+2026-12-10 00:05:02  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:02    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:02    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:02    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:02    (fast mode: all 3 courts read at once in 550 ms)
+2026-12-10 00:05:02    nothing free in your window
+2026-12-10 00:05:17  --- pass 419
+2026-12-10 00:05:17  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:05:17    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:17    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:17    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:17    (fast mode: all 3 courts read at once in 606 ms)
+2026-12-10 00:05:17    nothing free in your window
+2026-12-10 00:05:18  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:18    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    (fast mode: all 3 courts read at once in 599 ms)
+2026-12-10 00:05:18    nothing free in your window
+2026-12-10 00:05:18  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:18    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:18    (fast mode: all 3 courts read at once in 110 ms)
+2026-12-10 00:05:18    nothing free in your window
+2026-12-10 00:05:33  --- pass 420
+2026-12-10 00:05:34  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:05:34    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    (fast mode: all 3 courts read at once in 602 ms)
+2026-12-10 00:05:34    nothing free in your window
+2026-12-10 00:05:34  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:34    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:34    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:05:34    nothing free in your window
+2026-12-10 00:05:35  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:35    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:35    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:35    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:35    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:05:35    nothing free in your window
+2026-12-10 00:05:50  --- pass 421
+2026-12-10 00:05:50  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:05:50    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:05:50    nothing free in your window
+2026-12-10 00:05:50  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:50    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    (fast mode: all 3 courts read at once in 111 ms)
+2026-12-10 00:05:50    nothing free in your window
+2026-12-10 00:05:50  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:05:50    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:05:50    (fast mode: all 3 courts read at once in 52 ms)
+2026-12-10 00:05:50    nothing free in your window
+2026-12-10 00:06:05  --- pass 422
+2026-12-10 00:06:07  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:06:07    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:07    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:07    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:07    (fast mode: all 3 courts read at once in 686 ms)
+2026-12-10 00:06:07    nothing free in your window
+2026-12-10 00:06:08  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    (fast mode: all 3 courts read at once in 278 ms)
+2026-12-10 00:06:08    nothing free in your window
+2026-12-10 00:06:08  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:08    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:06:08    nothing free in your window
+2026-12-10 00:06:23  --- pass 423
+2026-12-10 00:06:24  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:06:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    (fast mode: all 3 courts read at once in 201 ms)
+2026-12-10 00:06:24    nothing free in your window
+2026-12-10 00:06:24  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:24    (fast mode: all 3 courts read at once in 622 ms)
+2026-12-10 00:06:24    nothing free in your window
+2026-12-10 00:06:25  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:25    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:06:25    nothing free in your window
+2026-12-10 00:06:40  --- pass 424
+2026-12-10 00:06:41  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:06:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    (fast mode: all 3 courts read at once in 610 ms)
+2026-12-10 00:06:41    nothing free in your window
+2026-12-10 00:06:41  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:41    (fast mode: all 3 courts read at once in 607 ms)
+2026-12-10 00:06:41    nothing free in your window
+2026-12-10 00:06:42  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:42    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:06:42    nothing free in your window
+2026-12-10 00:06:57  --- pass 425
+2026-12-10 00:06:57  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:06:57    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:57    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:57    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:57    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:06:57    nothing free in your window
+2026-12-10 00:06:58  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    (fast mode: all 3 courts read at once in 565 ms)
+2026-12-10 00:06:58    nothing free in your window
+2026-12-10 00:06:58  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:06:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:06:58    (fast mode: all 3 courts read at once in 100 ms)
+2026-12-10 00:06:58    nothing free in your window
+2026-12-10 00:07:13  --- pass 426
+2026-12-10 00:07:14  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:07:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    (fast mode: all 3 courts read at once in 615 ms)
+2026-12-10 00:07:14    nothing free in your window
+2026-12-10 00:07:14  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:14    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:07:14    nothing free in your window
+2026-12-10 00:07:15  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:15    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:07:15    nothing free in your window
+2026-12-10 00:07:30  --- pass 427
+2026-12-10 00:07:30  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:07:30    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:30    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:30    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:30    (fast mode: all 3 courts read at once in 774 ms)
+2026-12-10 00:07:30    nothing free in your window
+2026-12-10 00:07:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:07:31    nothing free in your window
+2026-12-10 00:07:31  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:31    (fast mode: all 3 courts read at once in 555 ms)
+2026-12-10 00:07:31    nothing free in your window
+2026-12-10 00:07:46  --- pass 428
+2026-12-10 00:07:47  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:07:47    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:47    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:47    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:47    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:07:47    nothing free in your window
+2026-12-10 00:07:48  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:07:48    nothing free in your window
+2026-12-10 00:07:48  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:07:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:07:48    (fast mode: all 3 courts read at once in 560 ms)
+2026-12-10 00:07:48    nothing free in your window
+2026-12-10 00:08:03  --- pass 429
+2026-12-10 00:08:04  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:08:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:04    (fast mode: all 3 courts read at once in 602 ms)
+2026-12-10 00:08:04    nothing free in your window
+2026-12-10 00:08:05  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    (fast mode: all 3 courts read at once in 610 ms)
+2026-12-10 00:08:05    nothing free in your window
+2026-12-10 00:08:05  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:05    (fast mode: all 3 courts read at once in 102 ms)
+2026-12-10 00:08:05    nothing free in your window
+2026-12-10 00:08:20  --- pass 430
+2026-12-10 00:08:22  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:08:22    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    (fast mode: all 3 courts read at once in 2128 ms)
+2026-12-10 00:08:22    nothing free in your window
+2026-12-10 00:08:22  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:22    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:22    (fast mode: all 3 courts read at once in 78 ms)
+2026-12-10 00:08:22    nothing free in your window
+2026-12-10 00:08:23  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:23    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:23    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:23    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:23    (fast mode: all 3 courts read at once in 546 ms)
+2026-12-10 00:08:23    nothing free in your window
+2026-12-10 00:08:38  --- pass 431
+2026-12-10 00:08:38  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:08:38    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:38    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:38    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:38    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:08:38    nothing free in your window
+2026-12-10 00:08:39  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:39    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:39    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:39    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:39    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:08:39    nothing free in your window
+2026-12-10 00:08:40  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:40    (fast mode: all 3 courts read at once in 549 ms)
+2026-12-10 00:08:40    nothing free in your window
+2026-12-10 00:08:55  --- pass 432
+2026-12-10 00:08:55  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:08:55    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:08:55    nothing free in your window
+2026-12-10 00:08:55  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:55    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:55    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:08:55    nothing free in your window
+2026-12-10 00:08:56  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:08:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:08:56    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:08:56    nothing free in your window
+2026-12-10 00:09:11  --- pass 433
+2026-12-10 00:09:12  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:09:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    (fast mode: all 3 courts read at once in 608 ms)
+2026-12-10 00:09:12    nothing free in your window
+2026-12-10 00:09:12  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:12    (fast mode: all 3 courts read at once in 562 ms)
+2026-12-10 00:09:12    nothing free in your window
+2026-12-10 00:09:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:13    (fast mode: all 3 courts read at once in 557 ms)
+2026-12-10 00:09:13    nothing free in your window
+2026-12-10 00:09:28  --- pass 434
+2026-12-10 00:09:29  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:09:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    (fast mode: all 3 courts read at once in 649 ms)
+2026-12-10 00:09:29    nothing free in your window
+2026-12-10 00:09:29  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    (fast mode: all 3 courts read at once in 95 ms)
+2026-12-10 00:09:29    nothing free in your window
+2026-12-10 00:09:29  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:29    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:09:29    nothing free in your window
+2026-12-10 00:09:44  --- pass 435
+2026-12-10 00:09:45  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:09:45    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    (fast mode: all 3 courts read at once in 1108 ms)
+2026-12-10 00:09:45    nothing free in your window
+2026-12-10 00:09:45  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:45    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:45    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:09:45    nothing free in your window
+2026-12-10 00:09:46  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:09:46    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:46    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:46    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:09:46    (fast mode: all 3 courts read at once in 555 ms)
+2026-12-10 00:09:46    nothing free in your window
+2026-12-10 00:10:01  --- pass 436
+2026-12-10 00:10:02  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:10:02    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:10:02    nothing free in your window
+2026-12-10 00:10:02  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:02    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:02    (fast mode: all 3 courts read at once in 552 ms)
+2026-12-10 00:10:02    nothing free in your window
+2026-12-10 00:10:03  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:03    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:03    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:03    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:03    (fast mode: all 3 courts read at once in 129 ms)
+2026-12-10 00:10:03    nothing free in your window
+2026-12-10 00:10:18  --- pass 437
+2026-12-10 00:10:18  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:10:18    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:18    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:18    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:18    (fast mode: all 3 courts read at once in 683 ms)
+2026-12-10 00:10:18    nothing free in your window
+2026-12-10 00:10:19  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:10:19    nothing free in your window
+2026-12-10 00:10:19  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:19    (fast mode: all 3 courts read at once in 553 ms)
+2026-12-10 00:10:19    nothing free in your window
+2026-12-10 00:10:34  --- pass 438
+2026-12-10 00:10:35  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:10:35    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:35    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:35    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:35    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:10:35    nothing free in your window
+2026-12-10 00:10:36  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:36    (fast mode: all 3 courts read at once in 551 ms)
+2026-12-10 00:10:36    nothing free in your window
+2026-12-10 00:10:37  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:37    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:37    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:37    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:37    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:10:37    nothing free in your window
+2026-12-10 00:10:52  --- pass 439
+2026-12-10 00:10:52  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:10:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:52    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:10:52    nothing free in your window
+2026-12-10 00:10:53  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:53    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:10:53    nothing free in your window
+2026-12-10 00:10:53  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:10:53    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:10:53    (fast mode: all 3 courts read at once in 99 ms)
+2026-12-10 00:10:53    nothing free in your window
+2026-12-10 00:11:08  --- pass 440
+2026-12-10 00:11:09  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:11:09    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:09    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:09    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:09    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:11:09    nothing free in your window
+2026-12-10 00:11:10  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:10    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:11:10    nothing free in your window
+2026-12-10 00:11:10  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:10    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:10    (fast mode: all 3 courts read at once in 558 ms)
+2026-12-10 00:11:10    nothing free in your window
+2026-12-10 00:11:25  --- pass 441
+2026-12-10 00:11:26  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:11:26    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    (fast mode: all 3 courts read at once in 619 ms)
+2026-12-10 00:11:26    nothing free in your window
+2026-12-10 00:11:26  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:26    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:26    (fast mode: all 3 courts read at once in 549 ms)
+2026-12-10 00:11:26    nothing free in your window
+2026-12-10 00:11:27  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:27    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:27    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:27    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:27    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:11:27    nothing free in your window
+2026-12-10 00:11:42  --- pass 442
+2026-12-10 00:11:42  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:11:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:42    (fast mode: all 3 courts read at once in 605 ms)
+2026-12-10 00:11:42    nothing free in your window
+2026-12-10 00:11:43  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:43    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:43    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:43    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:43    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:11:43    nothing free in your window
+2026-12-10 00:11:44  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:11:44    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:44    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:44    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:44    (fast mode: all 3 courts read at once in 609 ms)
+2026-12-10 00:11:44    nothing free in your window
+2026-12-10 00:11:59  --- pass 443
+2026-12-10 00:11:59  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:11:59    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:59    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:59    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:11:59    (fast mode: all 3 courts read at once in 322 ms)
+2026-12-10 00:11:59    nothing free in your window
+2026-12-10 00:12:00  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:00    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    (fast mode: all 3 courts read at once in 128 ms)
+2026-12-10 00:12:00    nothing free in your window
+2026-12-10 00:12:00  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:00    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:00    (fast mode: all 3 courts read at once in 304 ms)
+2026-12-10 00:12:00    nothing free in your window
+2026-12-10 00:12:15  --- pass 444
+2026-12-10 00:12:16  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:12:16    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:12:16    nothing free in your window
+2026-12-10 00:12:16  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:16    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:16    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:12:16    nothing free in your window
+2026-12-10 00:12:17  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:17    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:17    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:17    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:17    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:12:17    nothing free in your window
+2026-12-10 00:12:32  --- pass 445
+2026-12-10 00:12:32  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:12:32    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:12:32    nothing free in your window
+2026-12-10 00:12:32  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:32    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:32    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:12:32    nothing free in your window
+2026-12-10 00:12:33  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:33    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:33    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:33    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:33    (fast mode: all 3 courts read at once in 621 ms)
+2026-12-10 00:12:33    nothing free in your window
+2026-12-10 00:12:48  --- pass 446
+2026-12-10 00:12:49  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:12:49    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    (fast mode: all 3 courts read at once in 607 ms)
+2026-12-10 00:12:49    nothing free in your window
+2026-12-10 00:12:49  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:49    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:49    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:12:49    nothing free in your window
+2026-12-10 00:12:50  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:12:50    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:50    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:50    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:12:50    (fast mode: all 3 courts read at once in 563 ms)
+2026-12-10 00:12:50    nothing free in your window
+2026-12-10 00:13:05  --- pass 447
+2026-12-10 00:13:05  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:13:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:13:05    nothing free in your window
+2026-12-10 00:13:05  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:05    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:13:05    nothing free in your window
+2026-12-10 00:13:06  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:06    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:06    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:06    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:06    (fast mode: all 3 courts read at once in 624 ms)
+2026-12-10 00:13:06    nothing free in your window
+2026-12-10 00:13:21  --- pass 448
+2026-12-10 00:13:24  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:13:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    (fast mode: all 3 courts read at once in 3030 ms)
+2026-12-10 00:13:24    nothing free in your window
+2026-12-10 00:13:24  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    (fast mode: all 3 courts read at once in 65 ms)
+2026-12-10 00:13:24    nothing free in your window
+2026-12-10 00:13:24  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:24    (fast mode: all 3 courts read at once in 112 ms)
+2026-12-10 00:13:24    nothing free in your window
+2026-12-10 00:13:39  --- pass 449
+2026-12-10 00:13:39  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:13:39    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:39    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:39    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:39    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:13:39    nothing free in your window
+2026-12-10 00:13:40  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    (fast mode: all 3 courts read at once in 615 ms)
+2026-12-10 00:13:40    nothing free in your window
+2026-12-10 00:13:40  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:40    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:13:40    nothing free in your window
+2026-12-10 00:13:55  --- pass 450
+2026-12-10 00:13:56  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:13:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    (fast mode: all 3 courts read at once in 622 ms)
+2026-12-10 00:13:56    nothing free in your window
+2026-12-10 00:13:56  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    (fast mode: all 3 courts read at once in 96 ms)
+2026-12-10 00:13:56    nothing free in your window
+2026-12-10 00:13:56  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:13:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:13:56    (fast mode: all 3 courts read at once in 107 ms)
+2026-12-10 00:13:56    nothing free in your window
+2026-12-10 00:14:11  --- pass 451
+2026-12-10 00:14:12  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:14:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:14:12    nothing free in your window
+2026-12-10 00:14:12  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:12    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:12    (fast mode: all 3 courts read at once in 569 ms)
+2026-12-10 00:14:12    nothing free in your window
+2026-12-10 00:14:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:13    (fast mode: all 3 courts read at once in 551 ms)
+2026-12-10 00:14:13    nothing free in your window
+2026-12-10 00:14:28  --- pass 452
+2026-12-10 00:14:29  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:14:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    (fast mode: all 3 courts read at once in 604 ms)
+2026-12-10 00:14:29    nothing free in your window
+2026-12-10 00:14:29  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:14:29    nothing free in your window
+2026-12-10 00:14:29  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:29    (fast mode: all 3 courts read at once in 99 ms)
+2026-12-10 00:14:29    nothing free in your window
+2026-12-10 00:14:44  --- pass 453
+2026-12-10 00:14:45  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:14:45    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:45    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:45    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:45    (fast mode: all 3 courts read at once in 616 ms)
+2026-12-10 00:14:45    nothing free in your window
+2026-12-10 00:14:46  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:46    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    (fast mode: all 3 courts read at once in 618 ms)
+2026-12-10 00:14:46    nothing free in your window
+2026-12-10 00:14:46  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:14:46    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:14:46    (fast mode: all 3 courts read at once in 600 ms)
+2026-12-10 00:14:46    nothing free in your window
+2026-12-10 00:15:01  --- pass 454
+2026-12-10 00:15:02  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:15:02    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:02    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:02    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:02    (fast mode: all 3 courts read at once in 171 ms)
+2026-12-10 00:15:02    nothing free in your window
+2026-12-10 00:15:03  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:03    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    (fast mode: all 3 courts read at once in 671 ms)
+2026-12-10 00:15:03    nothing free in your window
+2026-12-10 00:15:03  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:03    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:03    (fast mode: all 3 courts read at once in 192 ms)
+2026-12-10 00:15:03    nothing free in your window
+2026-12-10 00:15:18  --- pass 455
+2026-12-10 00:15:18  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:15:18    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:18    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:18    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:18    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:15:18    nothing free in your window
+2026-12-10 00:15:19  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    (fast mode: all 3 courts read at once in 549 ms)
+2026-12-10 00:15:19    nothing free in your window
+2026-12-10 00:15:19  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:19    (fast mode: all 3 courts read at once in 105 ms)
+2026-12-10 00:15:19    nothing free in your window
+2026-12-10 00:15:34  --- pass 456
+2026-12-10 00:15:34  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:15:34    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:34    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:34    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:34    (fast mode: all 3 courts read at once in 110 ms)
+2026-12-10 00:15:34    nothing free in your window
+2026-12-10 00:15:35  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:35    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:35    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:35    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:35    (fast mode: all 3 courts read at once in 606 ms)
+2026-12-10 00:15:35    nothing free in your window
+2026-12-10 00:15:36  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:36    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:15:36    nothing free in your window
+2026-12-10 00:15:51  --- pass 457
+2026-12-10 00:15:51  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:15:51    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:51    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:51    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:51    (fast mode: all 3 courts read at once in 123 ms)
+2026-12-10 00:15:51    nothing free in your window
+2026-12-10 00:15:52  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:15:52    nothing free in your window
+2026-12-10 00:15:52  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:15:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:15:52    (fast mode: all 3 courts read at once in 560 ms)
+2026-12-10 00:15:52    nothing free in your window
+2026-12-10 00:16:07  --- pass 458
+2026-12-10 00:16:07  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:16:07    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:07    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:07    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:07    (fast mode: all 3 courts read at once in 134 ms)
+2026-12-10 00:16:07    nothing free in your window
+2026-12-10 00:16:08  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    (fast mode: all 3 courts read at once in 121 ms)
+2026-12-10 00:16:08    nothing free in your window
+2026-12-10 00:16:08  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:08    (fast mode: all 3 courts read at once in 615 ms)
+2026-12-10 00:16:08    nothing free in your window
+2026-12-10 00:16:23  --- pass 459
+2026-12-10 00:16:24  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:16:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    (fast mode: all 3 courts read at once in 725 ms)
+2026-12-10 00:16:24    nothing free in your window
+2026-12-10 00:16:24  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:24    (fast mode: all 3 courts read at once in 114 ms)
+2026-12-10 00:16:24    nothing free in your window
+2026-12-10 00:16:25  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:25    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:16:25    nothing free in your window
+2026-12-10 00:16:40  --- pass 460
+2026-12-10 00:16:41  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:16:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:16:41    nothing free in your window
+2026-12-10 00:16:41  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:41    (fast mode: all 3 courts read at once in 552 ms)
+2026-12-10 00:16:41    nothing free in your window
+2026-12-10 00:16:42  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:42    (fast mode: all 3 courts read at once in 553 ms)
+2026-12-10 00:16:42    nothing free in your window
+2026-12-10 00:16:57  --- pass 461
+2026-12-10 00:16:58  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:16:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:16:58    nothing free in your window
+2026-12-10 00:16:58  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:16:58    nothing free in your window
+2026-12-10 00:16:58  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:16:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:16:58    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:16:58    nothing free in your window
+2026-12-10 00:17:13  --- pass 462
+2026-12-10 00:17:14  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:17:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:14    (fast mode: all 3 courts read at once in 616 ms)
+2026-12-10 00:17:14    nothing free in your window
+2026-12-10 00:17:15  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    (fast mode: all 3 courts read at once in 605 ms)
+2026-12-10 00:17:15    nothing free in your window
+2026-12-10 00:17:15  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:15    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:17:15    nothing free in your window
+2026-12-10 00:17:30  --- pass 463
+2026-12-10 00:17:31  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:17:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    (fast mode: all 3 courts read at once in 608 ms)
+2026-12-10 00:17:31    nothing free in your window
+2026-12-10 00:17:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:31    (fast mode: all 3 courts read at once in 559 ms)
+2026-12-10 00:17:31    nothing free in your window
+2026-12-10 00:17:32  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:32    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:32    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:32    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:32    (fast mode: all 3 courts read at once in 558 ms)
+2026-12-10 00:17:32    nothing free in your window
+2026-12-10 00:17:47  --- pass 464
+2026-12-10 00:17:48  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:17:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    (fast mode: all 3 courts read at once in 607 ms)
+2026-12-10 00:17:48    nothing free in your window
+2026-12-10 00:17:48  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    (fast mode: all 3 courts read at once in 119 ms)
+2026-12-10 00:17:48    nothing free in your window
+2026-12-10 00:17:48  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:17:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:17:48    (fast mode: all 3 courts read at once in 111 ms)
+2026-12-10 00:17:48    nothing free in your window
+2026-12-10 00:18:03  --- pass 465
+2026-12-10 00:18:05  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:18:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    (fast mode: all 3 courts read at once in 1074 ms)
+2026-12-10 00:18:05    nothing free in your window
+2026-12-10 00:18:05  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:05    (fast mode: all 3 courts read at once in 748 ms)
+2026-12-10 00:18:05    nothing free in your window
+2026-12-10 00:18:06  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:06    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:06    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:06    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:06    (fast mode: all 3 courts read at once in 130 ms)
+2026-12-10 00:18:06    nothing free in your window
+2026-12-10 00:18:21  --- pass 466
+2026-12-10 00:18:21  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:18:21    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:21    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:21    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:21    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:18:21    nothing free in your window
+2026-12-10 00:18:24  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    (fast mode: all 3 courts read at once in 2867 ms)
+2026-12-10 00:18:24    nothing free in your window
+2026-12-10 00:18:24  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:24    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:24    (fast mode: all 3 courts read at once in 106 ms)
+2026-12-10 00:18:24    nothing free in your window
+2026-12-10 00:18:39  --- pass 467
+2026-12-10 00:18:40  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:18:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    (fast mode: all 3 courts read at once in 602 ms)
+2026-12-10 00:18:40    nothing free in your window
+2026-12-10 00:18:40  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    (fast mode: all 3 courts read at once in 546 ms)
+2026-12-10 00:18:40    nothing free in your window
+2026-12-10 00:18:40  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:40    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:40    (fast mode: all 3 courts read at once in 54 ms)
+2026-12-10 00:18:40    nothing free in your window
+2026-12-10 00:18:55  --- pass 468
+2026-12-10 00:18:56  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:18:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:18:56    nothing free in your window
+2026-12-10 00:18:56  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:56    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:56    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:18:56    nothing free in your window
+2026-12-10 00:18:57  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:18:57    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:57    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:57    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:18:57    (fast mode: all 3 courts read at once in 559 ms)
+2026-12-10 00:18:57    nothing free in your window
+2026-12-10 00:19:12  --- pass 469
+2026-12-10 00:19:13  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:19:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:19:13    nothing free in your window
+2026-12-10 00:19:13  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    (fast mode: all 3 courts read at once in 560 ms)
+2026-12-10 00:19:13    nothing free in your window
+2026-12-10 00:19:13  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:13    (fast mode: all 3 courts read at once in 101 ms)
+2026-12-10 00:19:13    nothing free in your window
+2026-12-10 00:19:28  --- pass 470
+2026-12-10 00:19:29  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:19:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    (fast mode: all 3 courts read at once in 139 ms)
+2026-12-10 00:19:29    nothing free in your window
+2026-12-10 00:19:29  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    (fast mode: all 3 courts read at once in 576 ms)
+2026-12-10 00:19:29    nothing free in your window
+2026-12-10 00:19:29  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:29    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:29    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:19:29    nothing free in your window
+2026-12-10 00:19:44  --- pass 471
+2026-12-10 00:19:45    fast mode problem: /booking/1ecb69ef-e9f8-4cb4-bd8d-96ed3bf0c420/dates answered 401 - using the click-through method for this step
+2026-12-10 00:19:45  Got signed out - signing in again.
+2026-12-10 00:19:48  Signed in.
+2026-12-10 00:19:51  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:19:51    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:53    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:54    nothing free in your window
+2026-12-10 00:19:54  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:54    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:54    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:54    (fast mode: all 3 courts read at once in 47 ms)
+2026-12-10 00:19:54    nothing free in your window
+2026-12-10 00:19:55  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:19:55    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:55    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:55    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:19:55    (fast mode: all 3 courts read at once in 602 ms)
+2026-12-10 00:19:55    nothing free in your window
+2026-12-10 00:20:10  --- pass 472
+2026-12-10 00:20:10  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:20:10    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:20:10    nothing free in your window
+2026-12-10 00:20:10  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:10    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:10    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:20:10    nothing free in your window
+2026-12-10 00:20:11  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:11    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:11    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:11    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:11    (fast mode: all 3 courts read at once in 102 ms)
+2026-12-10 00:20:11    nothing free in your window
+2026-12-10 00:20:26  --- pass 473
+2026-12-10 00:20:26  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:20:26    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:20:26    nothing free in your window
+2026-12-10 00:20:26  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:26    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:26    (fast mode: all 3 courts read at once in 547 ms)
+2026-12-10 00:20:26    nothing free in your window
+2026-12-10 00:20:27  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:27    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:27    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:27    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:27    (fast mode: all 3 courts read at once in 104 ms)
+2026-12-10 00:20:27    nothing free in your window
+2026-12-10 00:20:42  --- pass 474
+2026-12-10 00:20:42  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:20:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:20:42    nothing free in your window
+2026-12-10 00:20:42  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:42    (fast mode: all 3 courts read at once in 107 ms)
+2026-12-10 00:20:42    nothing free in your window
+2026-12-10 00:20:43  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:43    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:43    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:43    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:43    (fast mode: all 3 courts read at once in 561 ms)
+2026-12-10 00:20:43    nothing free in your window
+2026-12-10 00:20:58  --- pass 475
+2026-12-10 00:20:58  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:20:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    (fast mode: all 3 courts read at once in 168 ms)
+2026-12-10 00:20:58    nothing free in your window
+2026-12-10 00:20:58  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:20:58    nothing free in your window
+2026-12-10 00:20:58  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:20:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:20:58    (fast mode: all 3 courts read at once in 155 ms)
+2026-12-10 00:20:58    nothing free in your window
+2026-12-10 00:21:13  --- pass 476
+2026-12-10 00:21:14  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:21:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:14    (fast mode: all 3 courts read at once in 674 ms)
+2026-12-10 00:21:14    nothing free in your window
+2026-12-10 00:21:15  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    (fast mode: all 3 courts read at once in 555 ms)
+2026-12-10 00:21:15    nothing free in your window
+2026-12-10 00:21:15  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:15    (fast mode: all 3 courts read at once in 105 ms)
+2026-12-10 00:21:15    nothing free in your window
+2026-12-10 00:21:30  --- pass 477
+2026-12-10 00:21:31  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:21:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    (fast mode: all 3 courts read at once in 619 ms)
+2026-12-10 00:21:31    nothing free in your window
+2026-12-10 00:21:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:31    (fast mode: all 3 courts read at once in 107 ms)
+2026-12-10 00:21:31    nothing free in your window
+2026-12-10 00:21:32  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:32    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:32    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:32    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:32    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:21:32    nothing free in your window
+2026-12-10 00:21:47  --- pass 478
+2026-12-10 00:21:47  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:21:47    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:47    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:47    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:47    (fast mode: all 3 courts read at once in 604 ms)
+2026-12-10 00:21:47    nothing free in your window
+2026-12-10 00:21:48  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    (fast mode: all 3 courts read at once in 189 ms)
+2026-12-10 00:21:48    nothing free in your window
+2026-12-10 00:21:48  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:21:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:21:48    (fast mode: all 3 courts read at once in 153 ms)
+2026-12-10 00:21:48    nothing free in your window
+2026-12-10 00:22:03  --- pass 479
+2026-12-10 00:22:04  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:22:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    (fast mode: all 3 courts read at once in 639 ms)
+2026-12-10 00:22:04    nothing free in your window
+2026-12-10 00:22:04  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    (fast mode: all 3 courts read at once in 101 ms)
+2026-12-10 00:22:04    nothing free in your window
+2026-12-10 00:22:04  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:04    (fast mode: all 3 courts read at once in 578 ms)
+2026-12-10 00:22:04    nothing free in your window
+2026-12-10 00:22:19  --- pass 480
+2026-12-10 00:22:20  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:22:20    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    (fast mode: all 3 courts read at once in 112 ms)
+2026-12-10 00:22:20    nothing free in your window
+2026-12-10 00:22:20  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:20    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:20    (fast mode: all 3 courts read at once in 124 ms)
+2026-12-10 00:22:20    nothing free in your window
+2026-12-10 00:22:21  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:21    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:21    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:21    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:21    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:22:21    nothing free in your window
+2026-12-10 00:22:36  --- pass 481
+2026-12-10 00:22:36  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:22:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:22:36    nothing free in your window
+2026-12-10 00:22:36  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:36    (fast mode: all 3 courts read at once in 49 ms)
+2026-12-10 00:22:36    nothing free in your window
+2026-12-10 00:22:37  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:37    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:37    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:37    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:37    (fast mode: all 3 courts read at once in 562 ms)
+2026-12-10 00:22:37    nothing free in your window
+2026-12-10 00:22:52  --- pass 482
+2026-12-10 00:22:52  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:22:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:52    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:22:52    nothing free in your window
+2026-12-10 00:22:53  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:53    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:53    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:53    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:53    (fast mode: all 3 courts read at once in 607 ms)
+2026-12-10 00:22:53    nothing free in your window
+2026-12-10 00:22:54  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:22:54    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:54    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:22:54    (fast mode: all 3 courts read at once in 612 ms)
+2026-12-10 00:22:54    nothing free in your window
+2026-12-10 00:23:09  --- pass 483
+2026-12-10 00:23:09  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:23:09    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:23:09    nothing free in your window
+2026-12-10 00:23:09  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:09    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:09    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:23:09    nothing free in your window
+2026-12-10 00:23:10  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:10    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:10    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:10    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:10    (fast mode: all 3 courts read at once in 552 ms)
+2026-12-10 00:23:10    nothing free in your window
+2026-12-10 00:23:25  --- pass 484
+2026-12-10 00:23:25  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:23:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    (fast mode: all 3 courts read at once in 616 ms)
+2026-12-10 00:23:25    nothing free in your window
+2026-12-10 00:23:25  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:25    (fast mode: all 3 courts read at once in 100 ms)
+2026-12-10 00:23:25    nothing free in your window
+2026-12-10 00:23:26  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:26    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:26    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:26    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:26    (fast mode: all 3 courts read at once in 551 ms)
+2026-12-10 00:23:26    nothing free in your window
+2026-12-10 00:23:41  --- pass 485
+2026-12-10 00:23:41  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:23:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    (fast mode: all 3 courts read at once in 110 ms)
+2026-12-10 00:23:41    nothing free in your window
+2026-12-10 00:23:41  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:41    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:23:41    nothing free in your window
+2026-12-10 00:23:42  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:42    (fast mode: all 3 courts read at once in 108 ms)
+2026-12-10 00:23:42    nothing free in your window
+2026-12-10 00:23:57  --- pass 486
+2026-12-10 00:23:57  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:23:57    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:23:57    nothing free in your window
+2026-12-10 00:23:57  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:57    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:57    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:23:57    nothing free in your window
+2026-12-10 00:23:58  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:23:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:23:58    (fast mode: all 3 courts read at once in 729 ms)
+2026-12-10 00:23:58    nothing free in your window
+2026-12-10 00:24:13  --- pass 487
+2026-12-10 00:24:13  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:24:13    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:13    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:13    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:13    (fast mode: all 3 courts read at once in 102 ms)
+2026-12-10 00:24:13    nothing free in your window
+2026-12-10 00:24:14  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:14    (fast mode: all 3 courts read at once in 556 ms)
+2026-12-10 00:24:14    nothing free in your window
+2026-12-10 00:24:15  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:15    (fast mode: all 3 courts read at once in 615 ms)
+2026-12-10 00:24:15    nothing free in your window
+2026-12-10 00:24:30  --- pass 488
+2026-12-10 00:24:30  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:24:30    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:30    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:30    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:30    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:24:30    nothing free in your window
+2026-12-10 00:24:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:24:31    nothing free in your window
+2026-12-10 00:24:31  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:31    (fast mode: all 3 courts read at once in 99 ms)
+2026-12-10 00:24:31    nothing free in your window
+2026-12-10 00:24:46  --- pass 489
+2026-12-10 00:24:46  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:24:46    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:46    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:46    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:46    (fast mode: all 3 courts read at once in 102 ms)
+2026-12-10 00:24:46    nothing free in your window
+2026-12-10 00:24:47  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:47    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:47    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:47    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:47    (fast mode: all 3 courts read at once in 554 ms)
+2026-12-10 00:24:47    nothing free in your window
+2026-12-10 00:24:48  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:24:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:24:48    (fast mode: all 3 courts read at once in 552 ms)
+2026-12-10 00:24:48    nothing free in your window
+2026-12-10 00:25:03  --- pass 490
+2026-12-10 00:25:03  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:25:03    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    (fast mode: all 3 courts read at once in 602 ms)
+2026-12-10 00:25:03    nothing free in your window
+2026-12-10 00:25:03  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:03    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:03    (fast mode: all 3 courts read at once in 99 ms)
+2026-12-10 00:25:03    nothing free in your window
+2026-12-10 00:25:04  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:04    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:25:04    nothing free in your window
+2026-12-10 00:25:19  --- pass 491
+2026-12-10 00:25:19  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:25:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    (fast mode: all 3 courts read at once in 115 ms)
+2026-12-10 00:25:19    nothing free in your window
+2026-12-10 00:25:19  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:19    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:19    (fast mode: all 3 courts read at once in 136 ms)
+2026-12-10 00:25:19    nothing free in your window
+2026-12-10 00:25:20  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:20    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:20    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:20    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:20    (fast mode: all 3 courts read at once in 611 ms)
+2026-12-10 00:25:20    nothing free in your window
+2026-12-10 00:25:35  --- pass 492
+2026-12-10 00:25:36  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:25:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    (fast mode: all 3 courts read at once in 621 ms)
+2026-12-10 00:25:36    nothing free in your window
+2026-12-10 00:25:36  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    (fast mode: all 3 courts read at once in 546 ms)
+2026-12-10 00:25:36    nothing free in your window
+2026-12-10 00:25:36  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:36    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:36    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:25:36    nothing free in your window
+2026-12-10 00:25:51  --- pass 493
+2026-12-10 00:25:52  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:25:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    (fast mode: all 3 courts read at once in 137 ms)
+2026-12-10 00:25:52    nothing free in your window
+2026-12-10 00:25:52  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:25:52    nothing free in your window
+2026-12-10 00:25:52  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:25:52    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:25:52    (fast mode: all 3 courts read at once in 77 ms)
+2026-12-10 00:25:52    nothing free in your window
+2026-12-10 00:26:07  --- pass 494
+2026-12-10 00:26:08  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:26:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    (fast mode: all 3 courts read at once in 119 ms)
+2026-12-10 00:26:08    nothing free in your window
+2026-12-10 00:26:08  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:08    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:08    (fast mode: all 3 courts read at once in 618 ms)
+2026-12-10 00:26:08    nothing free in your window
+2026-12-10 00:26:09  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:09    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:09    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:09    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:09    (fast mode: all 3 courts read at once in 569 ms)
+2026-12-10 00:26:09    nothing free in your window
+2026-12-10 00:26:24  --- pass 495
+2026-12-10 00:26:25  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:26:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    (fast mode: all 3 courts read at once in 617 ms)
+2026-12-10 00:26:25    nothing free in your window
+2026-12-10 00:26:25  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    (fast mode: all 3 courts read at once in 557 ms)
+2026-12-10 00:26:25    nothing free in your window
+2026-12-10 00:26:25  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:25    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:25    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:26:25    nothing free in your window
+2026-12-10 00:26:40  --- pass 496
+2026-12-10 00:26:41  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:26:41    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:41    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:41    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:41    (fast mode: all 3 courts read at once in 625 ms)
+2026-12-10 00:26:41    nothing free in your window
+2026-12-10 00:26:42  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:26:42    nothing free in your window
+2026-12-10 00:26:42  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:42    (fast mode: all 3 courts read at once in 100 ms)
+2026-12-10 00:26:42    nothing free in your window
+2026-12-10 00:26:57  --- pass 497
+2026-12-10 00:26:58  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:26:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:26:58    nothing free in your window
+2026-12-10 00:26:58  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    (fast mode: all 3 courts read at once in 610 ms)
+2026-12-10 00:26:58    nothing free in your window
+2026-12-10 00:26:58  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:26:58    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:26:58    (fast mode: all 3 courts read at once in 103 ms)
+2026-12-10 00:26:58    nothing free in your window
+2026-12-10 00:27:13  --- pass 498
+2026-12-10 00:27:14  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:27:14    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:14    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:14    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:14    (fast mode: all 3 courts read at once in 620 ms)
+2026-12-10 00:27:14    nothing free in your window
+2026-12-10 00:27:15  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:15    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:15    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:15    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:15    (fast mode: all 3 courts read at once in 548 ms)
+2026-12-10 00:27:15    nothing free in your window
+2026-12-10 00:27:16  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:16    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:16    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:16    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:16    (fast mode: all 3 courts read at once in 614 ms)
+2026-12-10 00:27:16    nothing free in your window
+2026-12-10 00:27:31  --- pass 499
+2026-12-10 00:27:31  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:27:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    (fast mode: all 3 courts read at once in 613 ms)
+2026-12-10 00:27:31    nothing free in your window
+2026-12-10 00:27:31  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:31    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:31    (fast mode: all 3 courts read at once in 96 ms)
+2026-12-10 00:27:31    nothing free in your window
+2026-12-10 00:27:32  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:32    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:32    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:32    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:32    (fast mode: all 3 courts read at once in 603 ms)
+2026-12-10 00:27:32    nothing free in your window
+2026-12-10 00:27:47  --- pass 500
+2026-12-10 00:27:48  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:27:48    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:48    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:48    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:48    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:27:48    nothing free in your window
+2026-12-10 00:27:49  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:49    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    (fast mode: all 3 courts read at once in 608 ms)
+2026-12-10 00:27:49    nothing free in your window
+2026-12-10 00:27:49  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:27:49    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:27:49    (fast mode: all 3 courts read at once in 99 ms)
+2026-12-10 00:27:49    nothing free in your window
+2026-12-10 00:28:04  --- pass 501
+2026-12-10 00:28:04  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:28:04    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:04    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:04    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:04    (fast mode: all 3 courts read at once in 615 ms)
+2026-12-10 00:28:04    nothing free in your window
+2026-12-10 00:28:05  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:05    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:05    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:05    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:05    (fast mode: all 3 courts read at once in 619 ms)
+2026-12-10 00:28:05    nothing free in your window
+2026-12-10 00:28:06  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:06    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:06    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:06    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:06    (fast mode: all 3 courts read at once in 551 ms)
+2026-12-10 00:28:06    nothing free in your window
+2026-12-10 00:28:21  --- pass 502
+2026-12-10 00:28:21  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:28:21    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:21    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:21    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:21    (fast mode: all 3 courts read at once in 653 ms)
+2026-12-10 00:28:21    nothing free in your window
+2026-12-10 00:28:22  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:22    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    (fast mode: all 3 courts read at once in 204 ms)
+2026-12-10 00:28:22    nothing free in your window
+2026-12-10 00:28:22  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:22    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:22    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:28:22    nothing free in your window
+2026-12-10 00:28:37  --- pass 503
+2026-12-10 00:28:38  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:28:38    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    (fast mode: all 3 courts read at once in 624 ms)
+2026-12-10 00:28:38    nothing free in your window
+2026-12-10 00:28:38  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:38    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    (fast mode: all 3 courts read at once in 561 ms)
+2026-12-10 00:28:38    nothing free in your window
+2026-12-10 00:28:38  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:38    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:38    (fast mode: all 3 courts read at once in 100 ms)
+2026-12-10 00:28:38    nothing free in your window
+2026-12-10 00:28:53  --- pass 504
+2026-12-10 00:28:54  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:28:54    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    (fast mode: all 3 courts read at once in 610 ms)
+2026-12-10 00:28:54    nothing free in your window
+2026-12-10 00:28:54  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:54    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:54    (fast mode: all 3 courts read at once in 97 ms)
+2026-12-10 00:28:54    nothing free in your window
+2026-12-10 00:28:55  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:28:55    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:55    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:55    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:28:55    (fast mode: all 3 courts read at once in 616 ms)
+2026-12-10 00:28:55    nothing free in your window
+2026-12-10 00:29:10  --- pass 505
+2026-12-10 00:29:11  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:29:11    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    (fast mode: all 3 courts read at once in 601 ms)
+2026-12-10 00:29:11    nothing free in your window
+2026-12-10 00:29:11  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:11    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    (fast mode: all 3 courts read at once in 109 ms)
+2026-12-10 00:29:11    nothing free in your window
+2026-12-10 00:29:11  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:11    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:11    (fast mode: all 3 courts read at once in 72 ms)
+2026-12-10 00:29:11    nothing free in your window
+2026-12-10 00:29:26  --- pass 506
+2026-12-10 00:29:27  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:29:27    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    (fast mode: all 3 courts read at once in 621 ms)
+2026-12-10 00:29:27    nothing free in your window
+2026-12-10 00:29:27  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:27    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    (fast mode: all 3 courts read at once in 119 ms)
+2026-12-10 00:29:27    nothing free in your window
+2026-12-10 00:29:27  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:27    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:27    (fast mode: all 3 courts read at once in 107 ms)
+2026-12-10 00:29:27    nothing free in your window
+2026-12-10 00:29:42  --- pass 507
+2026-12-10 00:29:42  Saturday Dec 12, 2026 (window 10:00am-8:00pm):
+2026-12-10 00:29:42    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:42    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:42    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:42    (fast mode: all 3 courts read at once in 116 ms)
+2026-12-10 00:29:42    nothing free in your window
+2026-12-10 00:29:43  Friday Dec 11, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:43    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    (fast mode: all 3 courts read at once in 98 ms)
+2026-12-10 00:29:43    nothing free in your window
+2026-12-10 00:29:43  Thursday Dec 10, 2026 (window 5:00pm-8:00pm):
+2026-12-10 00:29:43    Tennis 1: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    Tennis 2: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    Tennis 3: 0 free slot(s) in your window | free all day: none
+2026-12-10 00:29:43    (fast mode: all 3 courts read at once in 604 ms)
+2026-12-10 00:29:43    nothing free in your window
+2026-12-10 00:29:43  Finished.
 ```
 </details>
