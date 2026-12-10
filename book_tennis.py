@@ -50,6 +50,8 @@ RELEASE_TIME = dt.time(0, 0)    # start watching at midnight; books the moment t
 KEEP_TRYING_MINUTES = 30        # keep watching/retrying this long after midnight
 RETRY_EVERY_SECONDS = 15
 WATCH_EVERY_SECONDS = 0.5       # until the new day appears, re-check only that day (pause between checks)
+QUICK_RETRY_SECONDS = 60        # fast mode: for the first minute after the new day appears, if it isn't
+QUICK_RETRY_EVERY = 1           # booked yet, re-check only that day every second (not every 15 s)
 HUMAN_WAIT_MINUTES = 10         # how long to wait for you if a robot check shows up
 # Allowed playing window for each day (a slot must start and end inside it)
 WINDOWS = {
@@ -597,11 +599,31 @@ def click_look(page, day, email, password):
     return seen
 
 
-def handle_day(page, day, email, password, test_mode):
+TAKEN = set()   # (day, court, slot text) that CEPS said someone else took - never tried twice
+
+
+def fast_plan(courts, day):
+    """From fast_slots' answers: the free slots inside your window per court, as
+    (start, end, text) sorted by start - leaving out any already taken - and their ids."""
+    lo, hi = window_for(day)
+    per_court, slot_info = {}, {}
+    for name, r in courts.items():
+        slots = []
+        for s in r["open"]:
+            rng = parse_range(s["text"])
+            if rng and rng[0] >= lo and rng[1] <= hi and (day, name, s["text"]) not in TAKEN:
+                slots.append((rng[0], rng[1], s["text"]))
+                slot_info[(name, s["text"])] = s
+        slots.sort(key=lambda x: x[0])
+        per_court[name] = slots
+    return per_court, slot_info
+
+
+def handle_day(page, day, email, password, test_mode, quiet=False):
     """Returns True when this day is done (booked now, or already had a booking)."""
     if FAST.on:
         try:
-            return handle_day_fast(page, day, email, password, test_mode)
+            return handle_day_fast(page, day, email, password, test_mode, quiet)
         except DirectProblem as e:
             FAST.problem(e)
         except PWError as e:   # e.g. the page was busy reloading
@@ -609,7 +631,9 @@ def handle_day(page, day, email, password, test_mode):
     return handle_day_click(page, day, email, password, test_mode)
 
 
-def handle_day_fast(page, day, email, password, test_mode):
+def handle_day_fast(page, day, email, password, test_mode, quiet=False):
+    """quiet=True: a quick re-check just after the new day appeared - logs only when
+    something is free (or every 10 seconds), so the log stays short."""
     global NEWEST_SEEN
     label = f"{DAYS[day.weekday()]} {date_text(day)}"
     fast_ready(page, email, password)
@@ -624,26 +648,21 @@ def handle_day_fast(page, day, email, password, test_mode):
         NEWEST_SEEN = True
         log(f"*** {label} opened for booking (seen at {now_ms()}, after {FAST.checks} quick checks)")
     lo, hi = window_for(day)
-    log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
     courts, ms = fast_slots(page, day)
     if any(r["bookedTimes"] for r in courts.values()):
+        log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
         log(f"  you already have a booking on {label} - skipping")
         return True
-    per_court, slot_info = {}, {}
+    per_court, slot_info = fast_plan(courts, day)
+    plan = best_plan(per_court)
+    if quiet and not plan and not FAST.every("quiet", 10):
+        return False
+    log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
     for name, r in courts.items():
-        slots = []
-        for s in r["open"]:
-            rng = parse_range(s["text"])
-            if rng and rng[0] >= lo and rng[1] <= hi:
-                slots.append((rng[0], rng[1], s["text"]))
-                slot_info[(name, s["text"])] = s
-        slots.sort(key=lambda x: x[0])
-        per_court[name] = slots
         every = [s["text"] for s in r["open"]]
-        log(f"  {name}: {len(slots)} free slot(s) in your window"
+        log(f"  {name}: {len(per_court[name])} free slot(s) in your window"
             f" | free all day: {', '.join(every) if every else 'none'}")
     log(f"  (fast mode: all {len(courts)} courts read at once in {ms} ms)")
-    plan = best_plan(per_court)
 
     if test_mode:   # compare with what the click-through method sees, then stop
         if plan:
@@ -671,46 +690,62 @@ def handle_day_fast(page, day, email, password, test_mode):
     if not plan:
         log(f"  nothing free in your window")
         return False
-    court, texts, a, b = plan
-    desc = f"{court}, {label}, {fmt(a)}-{fmt(b)}"
-    got = []
-    for i, t in enumerate(texts):
-        result = fast_reserve(page, day, court, slot_info[(court, t)], test_mode)
-        if result == "unclear":
-            result = fast_recheck(page, day, court, t)
-        if result == "booked":
-            got.append(t)
-            continue
-        if result == "taken":
-            log(f"  {t} on {court} was taken meanwhile")
-            break
-        if result == "robot":
-            log("  CEPS wants its robot check (\"Please Verify\") for this booking - not trying to get "
-                "around it; switching to the click-through method so the box shows up for you")
-        else:
-            log("  no clear answer - trying the click-through method for this slot")
-        for t2 in texts[i:]:   # click-through takes over for this slot and the rest
-            try:
-                ok = book_one(page, day, court, t2, email, password)
-            except Exception as e:   # keep going, so what did get booked is still reported
-                log(f"  click-through booking of {t2} failed: {str(e).splitlines()[0][:150]}")
-                ok = False
-            if ok:
-                got.append(t2)
-            else:
+    for round_no in range(3):   # someone took it first: look again at once, go for the next best
+        if round_no:
+            courts, ms = fast_slots(page, day)
+            if any(r["bookedTimes"] for r in courts.values()):
+                log(f"  you have a booking on {label} now - stopping")
+                return True
+            per_court, slot_info = fast_plan(courts, day)
+            plan = best_plan(per_court)
+            if not plan:
+                log(f"  looked again ({ms} ms): nothing else free in your window")
                 break
-        break
-    if got:
-        log(f"BOOKED: {court}, {label}, {' + '.join(got)}")
-        if len(got) < len(texts):
-            log("  (only got the first hour - the second one couldn't be booked)")
-        try:   # a picture of the page showing the booking, like the click-through method takes
-            open_tennis(page, email, password)
-            if pick_date(page, day) and pick_court(page, court, COURTS[court]):
-                shot(page, "booked")
-        except Exception:
-            pass
-        return True
+            log(f"  looked again ({ms} ms): next best is {plan[0]}, {fmt(plan[2])}-{fmt(plan[3])}")
+        court, texts, a, b = plan
+        desc = f"{court}, {label}, {fmt(a)}-{fmt(b)}"
+        got, taken = [], False
+        for i, t in enumerate(texts):
+            result = fast_reserve(page, day, court, slot_info[(court, t)], test_mode)
+            if result == "unclear":
+                result = fast_recheck(page, day, court, t)
+            if result == "booked":
+                got.append(t)
+                continue
+            if result == "taken":
+                log(f"  {t} on {court} was taken meanwhile")
+                TAKEN.add((day, court, t))
+                taken = True
+                break
+            if result == "robot":
+                log("  CEPS wants its robot check (\"Please Verify\") for this booking - not trying to get "
+                    "around it; switching to the click-through method so the box shows up for you")
+            else:
+                log("  no clear answer - trying the click-through method for this slot")
+            for t2 in texts[i:]:   # click-through takes over for this slot and the rest
+                try:
+                    ok = book_one(page, day, court, t2, email, password)
+                except Exception as e:   # keep going, so what did get booked is still reported
+                    log(f"  click-through booking of {t2} failed: {str(e).splitlines()[0][:150]}")
+                    ok = False
+                if ok:
+                    got.append(t2)
+                else:
+                    break
+            break
+        if got:
+            log(f"BOOKED: {court}, {label}, {' + '.join(got)}")
+            if len(got) < len(texts):
+                log("  (only got the first hour - the second one couldn't be booked)")
+            try:   # a picture of the page showing the booking, like the click-through method takes
+                open_tennis(page, email, password)
+                if pick_date(page, day) and pick_court(page, court, COURTS[court]):
+                    shot(page, "booked")
+            except Exception:
+                pass
+            return True
+        if not taken:   # robot check or no clear answer: the click-through method already had its go
+            break
     log(f"  couldn't book {desc} - see screenshots")
     return False
 
@@ -753,6 +788,45 @@ def handle_day_click(page, day, email, password, test_mode):
         return True
     log(f"  couldn't book {desc} - see screenshots")
     return False
+
+
+def watch_and_book(page, days, email, password, test_mode, deadline):
+    """The passes: watch for the new day (days[0]), book it, keep retrying until it is
+    done or the deadline passes; the older days are tried along the way."""
+    done = set()
+    attempt = 0
+    seen_at = None   # when the new day was first seen
+
+    def quick():   # fast mode, just after the new day appeared, while it isn't booked yet
+        return (FAST.on and seen_at is not None and days[0] not in done
+                and time.time() - seen_at < QUICK_RETRY_SECONDS)
+
+    while True:
+        attempt += 1
+        # fast mode checks about twice a second while waiting for the new day (and every
+        # second just after it appears): only log a pass line every 10 seconds then
+        if not (FAST.on and (NEWEST_SEEN is False or quick())) or FAST.every("pass", 10):
+            log(f"--- pass {attempt}")
+        for day in days:
+            if day in done:
+                continue
+            # until the new day appears - and while re-checking it quickly just after -
+            # watch only that day and skip the older days, so no time is lost
+            if (NEWEST_SEEN is False or quick()) and day != days[0]:
+                continue
+            if handle_day(page, day, email, password, test_mode, quiet=quick()):
+                done.add(day)
+            if NEWEST_SEEN is True and seen_at is None:
+                seen_at = time.time()
+        # keep retrying only for the newly opened day
+        if days[0] in done or time.time() >= deadline:
+            if NEWEST_SEEN is False:   # new day never appeared: still try the older days once
+                log("New day never appeared - checking the other days once.")
+                for day in days[1:]:
+                    handle_day(page, day, email, password, test_mode)
+            break
+        time.sleep(WATCH_EVERY_SECONDS if NEWEST_SEEN is False
+                   else QUICK_RETRY_EVERY if quick() else RETRY_EVERY_SECONDS)
 
 
 # ------------------------------------------------------------------- main ---
@@ -818,31 +892,7 @@ def main():
                 login(page, email, password)
 
             deadline = time.time() + (KEEP_TRYING_MINUTES * 60 if nightly else 0)
-            done = set()
-            attempt = 0
-            while True:
-                attempt += 1
-                # fast mode checks about twice a second while waiting for the new day:
-                # only log a pass line every 10 seconds then
-                if not (FAST.on and NEWEST_SEEN is False) or FAST.every("pass", 10):
-                    log(f"--- pass {attempt}")
-                for day in days:
-                    if day in done:
-                        continue
-                    # until the new day appears, watch only that day (fast) and skip
-                    # the older days, so no time is lost when it opens
-                    if NEWEST_SEEN is False and day != days[0]:
-                        continue
-                    if handle_day(page, day, email, password, test_mode):
-                        done.add(day)
-                # keep retrying only for the newly opened day
-                if days[0] in done or time.time() >= deadline:
-                    if NEWEST_SEEN is False:   # new day never appeared: still try the older days once
-                        log("New day never appeared - checking the other days once.")
-                        for day in days[1:]:
-                            handle_day(page, day, email, password, test_mode)
-                    break
-                time.sleep(WATCH_EVERY_SECONDS if NEWEST_SEEN is False else RETRY_EVERY_SECONDS)
+            watch_and_book(page, days, email, password, test_mode, deadline)
             log("Finished.")
             return 0
         except Exception as e:
