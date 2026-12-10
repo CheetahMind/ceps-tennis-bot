@@ -1,10 +1,10 @@
 """
-CEPS Louis-J.-Robichaud tennis auto-booker  (v2)
+CEPS Louis-J.-Robichaud tennis auto-booker  (v3 - fast mode)
 
 Runs every night (GitHub Actions in the cloud, or the laptop's scheduled task). It:
   1. signs in with the email/password in settings.txt (only this file knows them)
-  2. from just before midnight, watches only the new day (every ~2 seconds) until it
-     opens and logs the exact time it appeared
+  2. from just before midnight, watches only the new day (about twice a second in
+     fast mode) until it opens and logs the exact time it appeared
   3. checks every open day (newest first) on Tennis 1, 2 and 3, skipping days
      you already have a booking on
   4. books the earliest 2-hour block (two back-to-back slots, same court) inside
@@ -13,13 +13,26 @@ Runs every night (GitHub Actions in the cloud, or the laptop's scheduled task). 
   5. keeps watching/retrying the newest day for 30 minutes if nothing is free yet
   6. writes what happened to booking_log.txt (+ screenshots folder)
 
+Fast mode (on by default, see USE_DIRECT_REQUESTS): instead of clicking through the
+page, the bot sends the same requests the CEPS tennis page sends by itself - "which
+dates are open", "which slots are free on this court" and the "Book Now" request -
+from the signed-in tennis page, with the page's own tools, so CEPS gets exactly what a
+click would send. No page reloads, all three courts are read at once, and a booking is
+one request, so it books within about a second of the new day appearing. If anything
+looks different from what is expected, the old click-through method takes over.
+
 If the site ever shows its "Please Verify" robot-check box, the script does NOT
 try to get past it: it beeps, leaves the window open for 10 minutes so you can
-tick it yourself, and logs what happened.
+tick it yourself, and logs what happened. (In fast mode, if CEPS answers that it
+wants the robot check, the bot switches to the click-through method so that box
+shows up for you - it never tries to skip it.)
 
 2_test_run.bat: signs in and finds a free slot, but never clicks "Book Now"
-(on CEPS that button books instantly). Nothing gets booked.
+(on CEPS that button books instantly) and never sends a booking request.
+Nothing gets booked.
 """
+import json
+import os
 import re
 import sys
 import time
@@ -27,7 +40,7 @@ import datetime as dt
 import traceback
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout, Error as PWError
 
 # ----------------------------------------------------------------------------
 # Settings you might want to change
@@ -49,6 +62,9 @@ WINDOWS = {
     "Sunday":    ("10:00", "20:00"),
 }
 WANT_TWO_HOURS = True   # book 2 back-to-back slots on the same court when possible
+# fast mode: send the tennis page's own requests instead of clicking (click-through stays as
+# the backup). To switch it off, set this to False - or set CEPS_FAST=0 in the environment.
+USE_DIRECT_REQUESTS = os.environ.get("CEPS_FAST", "1") != "0"
 COURTS = {   # name -> the site's id for that court
     "Tennis 1": "2133fc3e-54bb-4129-9c60-29027d10b601",
     "Tennis 2": "28dc016b-e068-44f5-a95d-9d8dddc1dc6a",
@@ -290,7 +306,12 @@ def scan_day(page, day):
         if WANT_TWO_HOURS and lo in starts and starts[lo] in starts:
             log(f"  {name} has the earliest possible 2 hours - booking it right away")
             break
+    return "ok", best_plan(per_court)
 
+
+def best_plan(per_court):
+    """per_court = {court: [(start, end, slot text), ...] sorted by start}.
+    Returns (court, [slot texts], start, end) or None (used by both methods)."""
     best = None
     if WANT_TWO_HOURS:   # earliest 2-hour block (two back-to-back slots, same court)
         for name, slots in per_court.items():
@@ -302,7 +323,7 @@ def scan_day(page, day):
         for name, slots in per_court.items():
             if slots and (best is None or slots[0][0] < best[2]):
                 best = (name, [slots[0][2]], slots[0][0], slots[0][1])
-    return "ok", best
+    return best
 
 
 def book_one(page, day, court, slot_text, email, password, fresh=False):
@@ -354,8 +375,348 @@ NEWEST_DAY = None
 NEWEST_SEEN = None
 
 
+# --------------------------------------------------------------- fast mode ---
+# What the CEPS tennis page itself sends (its InnoSoftBooking.js, and its traffic):
+#   open dates:  GET  /booking/<booking id>/dates
+#   free slots:  GET  /booking/<booking id>/slots/<court id>/<year>/<month>/<day>
+#   Book Now:    POST /booking/reserve  bId fId aId tsId tsiId y m d t v
+#                (t and v carry the robot-check answer; while CEPS has the robot check
+#                switched off for tennis - as now - the page itself sends t="" and v=0)
+# CEPS answers Book Now with {"Success": true} when booked, ErrorCode 1 when the spot is
+# gone, and ErrorCode 100 when it wants the "Please Verify" robot check.
+# Rules: fast mode only runs on the normally loaded, signed-in tennis page; a day counts
+# as open only once CEPS's own date list shows it; it never sends a robot-check answer
+# and never retries around a robot-check request; anything unexpected -> click-through.
+BOOKING_ID = TENNIS_URL.rsplit("/", 1)[1]
+
+
+class DirectProblem(Exception):
+    """Fast mode can't be used for this step - the click-through method takes over."""
+
+    def __init__(self, msg, signed_out=False):
+        super().__init__(msg)
+        self.signed_out = signed_out
+
+
+class FastMode:
+    def __init__(self):
+        self.on = USE_DIRECT_REQUESTS
+        self.problems = 0
+        self.checks = 0
+        self._last = {}
+
+    def problem(self, e):
+        if e.signed_out:
+            log("  fast mode: got signed out - signing in again")
+            return
+        self.problems += 1
+        log(f"  fast mode problem: {e} - using the click-through method for this step")
+        if self.problems >= 3 and self.on:
+            self.on = False
+            log("Fast mode keeps having problems - using only the click-through method from now on.")
+
+    def every(self, key, seconds):
+        """True at most once every `seconds` for this key (keeps the log short)."""
+        now = time.time()
+        if now - self._last.get(key, 0) >= seconds:
+            self._last[key] = now
+            return True
+        return False
+
+
+FAST = FastMode()
+
+_PAGE_STATE_JS = """() => ({
+    jquery: !!(window.jQuery && window.jQuery.ajax),
+    bookingId: (document.getElementById('hdnBookingId') || {}).value || '',
+    robotCheck: ((document.getElementById('hdnIsReCaptchaEnabled') || {}).value || '').toLowerCase(),
+    path: location.pathname,
+})"""
+
+# Read-only: GET some CEPS addresses at once (what the page's own $.get calls ask for) and
+# read the answers with the browser's own HTML parser. Nothing here changes anything.
+_GET_JS = """async ({urls, what}) => {
+    const parse = (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const out = {signin: !!doc.querySelector('input[type=password]')};
+        if (what === 'dates') {
+            out.dates = [...doc.querySelectorAll('[data-date-text]')].map(b => b.getAttribute('data-date-text'));
+            return out;
+        }
+        const cards = [...doc.querySelectorAll('.card')];
+        const buttons = [...doc.querySelectorAll('button[id^="btnOpenSlot_"]')];
+        out.cards = cards.length;
+        out.buttons = buttons.length;
+        out.noTimes = !!doc.querySelector('.booking-slot-not-available');
+        out.bookedTimes = cards.filter(c => /\\bBooked\\b/.test(c.textContent))
+            .map(c => ((c.querySelector('strong') || {}).textContent || '').trim());
+        out.open = buttons.filter(b => !b.classList.contains('disabled') && !b.disabled)
+            .map(b => ({text: b.getAttribute('data-slot-text'), aId: b.getAttribute('data-apt-id'),
+                        tsId: b.getAttribute('data-timeslot-id'),
+                        tsiId: b.getAttribute('data-timeslotinstance-id')}));
+        return out;
+    };
+    return await Promise.all(urls.map(async (url) => {
+        const t0 = performance.now();
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 10000);
+        try {
+            const r = await fetch(url, {credentials: 'same-origin', cache: 'no-store', signal: stop.signal,
+                                        headers: {'X-Requested-With': 'XMLHttpRequest'}});
+            const html = await r.text();
+            return Object.assign({url, status: r.status, finalUrl: r.url,
+                                  ms: Math.round(performance.now() - t0)}, parse(html));
+        } catch (e) {
+            return {url, status: 0, error: String(e), ms: Math.round(performance.now() - t0)};
+        } finally {
+            clearTimeout(timer);
+        }
+    }));
+}"""
+
+# The request the "Book Now" button sends (InnoSoftBooking.js, reserveSpot), sent with the
+# page's own jQuery so it goes out exactly the same way. Real bookings only.
+_RESERVE_JS = """async (data) => {
+    const t0 = performance.now();
+    return await new Promise((done) => {
+        jQuery.ajax({url: '/booking/reserve', type: 'POST', data: data, timeout: 15000})
+            .done((r, s, x) => {
+                let j = r;
+                if (typeof r === 'string') { try { j = JSON.parse(r); } catch (e) { j = null; } }
+                done({status: x.status, ms: Math.round(performance.now() - t0), json: j,
+                      text: typeof r === 'string' ? r.slice(0, 200) : ''});
+            })
+            .fail((x, s) => done({status: x.status, ms: Math.round(performance.now() - t0), json: null,
+                                  text: (s || '') + ' ' + (x.responseText || '').slice(0, 200)}));
+    });
+}"""
+
+
+def now_ms():
+    return dt.datetime.now().strftime("%H:%M:%S.%f")[:-3]
+
+
+def fast_ready(page, email, password):
+    """The tennis page must be loaded normally (signed in, not in a waiting room) and
+    CEPS's robot check must be off for tennis - otherwise fast mode isn't used."""
+    st = page.evaluate(_PAGE_STATE_JS) if page.url.startswith(TENNIS_URL) else None
+    if not st or not st["jquery"] or st["bookingId"] != BOOKING_ID:
+        open_tennis(page, email, password)
+        st = page.evaluate(_PAGE_STATE_JS)
+        if not st["jquery"] or st["bookingId"] != BOOKING_ID:
+            raise DirectProblem("the tennis page doesn't look as expected")
+    if st["robotCheck"] != "false":
+        FAST.on = False
+        log("CEPS has switched on its robot check (reCAPTCHA) for tennis bookings, so fast mode "
+            "is off for this run - using the click-through method.")
+        raise DirectProblem("robot check is switched on")
+
+
+def fast_get(page, urls, what):
+    res = page.evaluate(_GET_JS, {"urls": urls, "what": what})
+    for r in res:
+        if r.get("signin") or "/account/signin" in (r.get("finalUrl") or "").lower():
+            raise DirectProblem("signed out", signed_out=True)
+        if r["status"] != 200:
+            raise DirectProblem(f"{r['url']} answered {r['status']} {r.get('error', '')}".strip())
+    return res
+
+
+def fast_open_dates(page):
+    r = fast_get(page, [f"/booking/{BOOKING_ID}/dates"], "dates")[0]
+    if not r["dates"]:
+        raise DirectProblem("CEPS's date list came back empty")
+    return set(r["dates"])
+
+
+def fast_slots(page, day):
+    """Free slots on every court for one day, all asked for at the same time."""
+    names = list(COURTS)
+    urls = [f"/booking/{BOOKING_ID}/slots/{COURTS[n]}/{day.year}/{day.month}/{day.day}" for n in names]
+    res = fast_get(page, urls, "slots")
+    for n, r in zip(names, res):
+        if not (r["noTimes"] or r["cards"] or r["buttons"]):
+            raise DirectProblem(f"the {n} slot list looks different than expected")
+    return dict(zip(names, res)), max(r["ms"] for r in res)
+
+
+def fast_reserve(page, day, court, slot, test_mode):
+    """Send the "Book Now" request for one slot.
+    Returns "booked", "taken", "robot" (CEPS wants its robot check) or "unclear"."""
+    if test_mode:
+        raise RuntimeError("test runs never send booking requests")
+    data = {"bId": BOOKING_ID, "fId": COURTS[court], "aId": slot["aId"], "tsId": slot["tsId"],
+            "tsiId": slot["tsiId"], "y": str(day.year), "m": str(day.month), "d": str(day.day),
+            "t": "", "v": 0}
+    try:
+        r = page.evaluate(_RESERVE_JS, data)
+    except PWError as e:
+        log(f"  booking request for {slot['text']} on {court}: no answer ({str(e).splitlines()[0][:120]})")
+        return "unclear"
+    j = r.get("json") if isinstance(r.get("json"), dict) else {}
+    log(f"  booking request for {slot['text']} on {court}: HTTP {r['status']} in {r['ms']} ms"
+        f" (answer at {now_ms()}) -> {json.dumps(j)[:200] if j else repr(r.get('text', ''))[:200]}")
+    if r["status"] == 200 and j.get("Success") is True:
+        return "booked"
+    if j.get("ErrorCode") == 100:
+        return "robot"
+    if j.get("ErrorCode") == 1:
+        return "taken"
+    return "unclear"
+
+
+def fast_recheck(page, day, court, text):
+    """After a booking request without a clear answer: did it go through after all?"""
+    try:
+        courts, _ = fast_slots(page, day)
+    except (DirectProblem, PWError):
+        return "unclear"
+    want = parse_range(text)
+    if any(parse_range(t) == want for t in courts[court]["bookedTimes"]):
+        log(f"  {text} on {court} now shows as Booked - it went through")
+        return "booked"
+    return "unclear"
+
+
+def click_look(page, day, email, password):
+    """Test runs only: what the click-through method sees for this day, court by court."""
+    open_tennis(page, email, password)
+    if not pick_date(page, day):
+        return None
+    seen = {}
+    for name, fac_id in COURTS.items():
+        if not pick_court(page, name, fac_id):
+            seen[name] = None
+            continue
+        seen[name] = {
+            "booked": already_booked_here(page),
+            "open": page.eval_on_selector_all(
+                '#divBookingSlots button[id^="btnOpenSlot_"]:not(.disabled)',
+                "bs => bs.map(b => b.getAttribute('data-slot-text'))"),
+        }
+    return seen
+
+
 def handle_day(page, day, email, password, test_mode):
     """Returns True when this day is done (booked now, or already had a booking)."""
+    if FAST.on:
+        try:
+            return handle_day_fast(page, day, email, password, test_mode)
+        except DirectProblem as e:
+            FAST.problem(e)
+        except PWError as e:   # e.g. the page was busy reloading
+            FAST.problem(DirectProblem(f"browser error: {str(e).splitlines()[0][:150]}"))
+    return handle_day_click(page, day, email, password, test_mode)
+
+
+def handle_day_fast(page, day, email, password, test_mode):
+    global NEWEST_SEEN
+    label = f"{DAYS[day.weekday()]} {date_text(day)}"
+    fast_ready(page, email, password)
+    open_dates = fast_open_dates(page)
+    FAST.checks += 1
+    if date_text(day) not in open_dates:
+        # while watching for the new day this runs about twice a second - log it now and then
+        if NEWEST_SEEN is not False or FAST.every("not-open", 10):
+            log(f"{label}: not open yet")
+        return False
+    if NEWEST_SEEN is False and day == NEWEST_DAY:
+        NEWEST_SEEN = True
+        log(f"*** {label} opened for booking (seen at {now_ms()}, after {FAST.checks} quick checks)")
+    lo, hi = window_for(day)
+    log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
+    courts, ms = fast_slots(page, day)
+    if any(r["bookedTimes"] for r in courts.values()):
+        log(f"  you already have a booking on {label} - skipping")
+        return True
+    per_court, slot_info = {}, {}
+    for name, r in courts.items():
+        slots = []
+        for s in r["open"]:
+            rng = parse_range(s["text"])
+            if rng and rng[0] >= lo and rng[1] <= hi:
+                slots.append((rng[0], rng[1], s["text"]))
+                slot_info[(name, s["text"])] = s
+        slots.sort(key=lambda x: x[0])
+        per_court[name] = slots
+        every = [s["text"] for s in r["open"]]
+        log(f"  {name}: {len(slots)} free slot(s) in your window"
+            f" | free all day: {', '.join(every) if every else 'none'}")
+    log(f"  (fast mode: all {len(courts)} courts read at once in {ms} ms)")
+    plan = best_plan(per_court)
+
+    if test_mode:   # compare with what the click-through method sees, then stop
+        if plan:
+            court, texts, a, b = plan
+            log(f"  TEST: would book {court}, {label}, {fmt(a)}-{fmt(b)}  (not clicked - nothing booked)")
+            for t in texts:
+                s = slot_info[(court, t)]
+                log(f"  TEST: booking request it would send for {t}: POST /booking/reserve "
+                    f"bId={BOOKING_ID} fId={COURTS[court]} aId={s['aId']} tsId={s['tsId']} "
+                    f"tsiId={s['tsiId']} y={day.year} m={day.month} d={day.day} t= v=0  (NOT sent)")
+        else:
+            log(f"  nothing free in your window")
+        t0 = time.time()
+        seen = click_look(page, day, email, password)
+        secs = time.time() - t0
+        fast_seen = {n: {"booked": bool(r["bookedTimes"]), "open": [s["text"] for s in r["open"]]}
+                     for n, r in courts.items()}
+        if seen == fast_seen:
+            log(f"  TEST check: the click-through method sees exactly the same on all courts "
+                f"(it needed {secs:.1f}s to look, fast mode {ms / 1000:.1f}s)")
+        else:
+            log(f"  TEST check: DIFFERENT - click-through sees {seen}, fast mode sees {fast_seen}")
+        return plan is not None
+
+    if not plan:
+        log(f"  nothing free in your window")
+        return False
+    court, texts, a, b = plan
+    desc = f"{court}, {label}, {fmt(a)}-{fmt(b)}"
+    got = []
+    for i, t in enumerate(texts):
+        result = fast_reserve(page, day, court, slot_info[(court, t)], test_mode)
+        if result == "unclear":
+            result = fast_recheck(page, day, court, t)
+        if result == "booked":
+            got.append(t)
+            continue
+        if result == "taken":
+            log(f"  {t} on {court} was taken meanwhile")
+            break
+        if result == "robot":
+            log("  CEPS wants its robot check (\"Please Verify\") for this booking - not trying to get "
+                "around it; switching to the click-through method so the box shows up for you")
+        else:
+            log("  no clear answer - trying the click-through method for this slot")
+        for t2 in texts[i:]:   # click-through takes over for this slot and the rest
+            try:
+                ok = book_one(page, day, court, t2, email, password)
+            except Exception as e:   # keep going, so what did get booked is still reported
+                log(f"  click-through booking of {t2} failed: {str(e).splitlines()[0][:150]}")
+                ok = False
+            if ok:
+                got.append(t2)
+            else:
+                break
+        break
+    if got:
+        log(f"BOOKED: {court}, {label}, {' + '.join(got)}")
+        if len(got) < len(texts):
+            log("  (only got the first hour - the second one couldn't be booked)")
+        try:   # a picture of the page showing the booking, like the click-through method takes
+            open_tennis(page, email, password)
+            if pick_date(page, day) and pick_court(page, court, COURTS[court]):
+                shot(page, "booked")
+        except Exception:
+            pass
+        return True
+    log(f"  couldn't book {desc} - see screenshots")
+    return False
+
+
+def handle_day_click(page, day, email, password, test_mode):
+    """The original click-through method (and the backup for fast mode)."""
     label = f"{DAYS[day.weekday()]} {date_text(day)}"
     open_tennis(page, email, password)
     if not pick_date(page, day):
@@ -441,6 +802,13 @@ def main():
         browser = p.chromium.launch(headless=bool(os.environ.get("CI")))
         page = browser.new_page(viewport={"width": 480, "height": 900})
         page.set_default_timeout(20_000)
+        if test_mode:   # extra safety: a test run can never send a booking request
+            def never_book(route, request):
+                log("TEST GUARD: stopped a booking request before it left - test runs never book")
+                route.abort()
+            page.route(lambda url: "/booking/reserve" in url.lower(), never_book)
+        log("Fast mode: " + ("on (sends the tennis page's own requests; click-through is the backup)"
+                             if FAST.on else "off (click-through method only)"))
         try:
             login(page, email, password)
             if nightly and dt.datetime.now() < release:
@@ -454,7 +822,10 @@ def main():
             attempt = 0
             while True:
                 attempt += 1
-                log(f"--- pass {attempt}")
+                # fast mode checks about twice a second while waiting for the new day:
+                # only log a pass line every 10 seconds then
+                if not (FAST.on and NEWEST_SEEN is False) or FAST.every("pass", 10):
+                    log(f"--- pass {attempt}")
                 for day in days:
                     if day in done:
                         continue
