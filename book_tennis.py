@@ -3,8 +3,8 @@ CEPS Louis-J.-Robichaud tennis auto-booker  (v2)
 
 Runs every night (GitHub Actions in the cloud, or the laptop's scheduled task). It:
   1. signs in with the email/password in settings.txt (only this file knows them)
-  2. from just before midnight, watches every 15 seconds for the new day to open
-     and logs the exact time it appeared
+  2. from just before midnight, watches only the new day (every ~2 seconds) until it
+     opens and logs the exact time it appeared
   3. checks every open day (newest first) on Tennis 1, 2 and 3, skipping days
      you already have a booking on
   4. books the earliest 2-hour block (two back-to-back slots, same court) inside
@@ -36,6 +36,7 @@ DAYS_AHEAD = 2                  # the site opens bookings 2 days after today
 RELEASE_TIME = dt.time(0, 0)    # start watching at midnight; books the moment the new day appears
 KEEP_TRYING_MINUTES = 30        # keep watching/retrying this long after midnight
 RETRY_EVERY_SECONDS = 15
+WATCH_EVERY_SECONDS = 0.5       # until the new day appears, re-check only that day (pause between checks)
 HUMAN_WAIT_MINUTES = 10         # how long to wait for you if a robot check shows up
 # Allowed playing window for each day (a slot must start and end inside it)
 WINDOWS = {
@@ -274,7 +275,21 @@ def scan_day(page, day):
             return "booked", None
         slots = [(a, b, btn.get_attribute("data-slot-text")) for a, b, btn in free_slots(page, day)]
         per_court[name] = slots
-        log(f"  {name}: {len(slots)} free slot(s) in your window")
+        try:   # every free time on this court, inside the window or not (for the report)
+            every = page.eval_on_selector_all(
+                '#divBookingSlots button[id^="btnOpenSlot_"]:not(.disabled)',
+                "bs => bs.map(b => b.getAttribute('data-slot-text'))")
+        except Exception:
+            every = []
+        log(f"  {name}: {len(slots)} free slot(s) in your window"
+            f" | free all day: {', '.join(every) if every else 'none'}")
+        # this court already has the best possible block (2 hours from the very start
+        # of your window) - no other court can beat it, so book now without checking the rest
+        lo = window_for(day)[0]
+        starts = {a: b for a, b, _ in slots}
+        if WANT_TWO_HOURS and lo in starts and starts[lo] in starts:
+            log(f"  {name} has the earliest possible 2 hours - booking it right away")
+            break
 
     best = None
     if WANT_TWO_HOURS:   # earliest 2-hour block (two back-to-back slots, same court)
@@ -290,9 +305,12 @@ def scan_day(page, day):
     return "ok", best
 
 
-def book_one(page, day, court, slot_text, email, password):
-    """Click Book Now on one slot. True if CEPS says it worked."""
-    open_tennis(page, email, password)
+def book_one(page, day, court, slot_text, email, password, fresh=False):
+    """Click Book Now on one slot. True if CEPS says it worked.
+    fresh=True: the page is already showing this day (right after the scan), so skip
+    reloading it - saves a few seconds on the first booking."""
+    if not fresh:
+        open_tennis(page, email, password)
     if not pick_date(page, day) or not pick_court(page, court, COURTS[court]):
         return False
     btn = page.locator(f'#divBookingSlots button[id^="btnOpenSlot_"][data-slot-text="{slot_text}"]:not(.disabled)')
@@ -300,7 +318,13 @@ def book_one(page, day, court, slot_text, email, password):
         log(f"  {slot_text} on {court} was taken meanwhile")
         return False
     btn.first.click()
-    page.wait_for_timeout(2500)
+    # move on as soon as CEPS answers (success message or robot check), instead of
+    # always waiting 2.5 seconds
+    success = page.get_by_text(re.compile(r"Booking Successful", re.I))
+    end = time.time() + 6
+    page.wait_for_timeout(300)
+    while time.time() < end and success.count() == 0 and not robot_check_showing(page):
+        page.wait_for_timeout(150)
     if robot_check_showing(page):
         log(f"The site is asking for a robot check. Waiting {HUMAN_WAIT_MINUTES} min "
             f"for you to tick it and press Confirm...")
@@ -356,8 +380,8 @@ def handle_day(page, day, email, password, test_mode):
         log(f"  TEST: would book {desc}  (not clicked - nothing booked)")
         return True
     got = []
-    for t in texts:
-        if book_one(page, day, court, t, email, password):
+    for i, t in enumerate(texts):
+        if book_one(page, day, court, t, email, password, fresh=(i == 0)):
             got.append(t)
         else:
             break
@@ -432,12 +456,22 @@ def main():
                 attempt += 1
                 log(f"--- pass {attempt}")
                 for day in days:
-                    if day not in done and handle_day(page, day, email, password, test_mode):
+                    if day in done:
+                        continue
+                    # until the new day appears, watch only that day (fast) and skip
+                    # the older days, so no time is lost when it opens
+                    if NEWEST_SEEN is False and day != days[0]:
+                        continue
+                    if handle_day(page, day, email, password, test_mode):
                         done.add(day)
                 # keep retrying only for the newly opened day
                 if days[0] in done or time.time() >= deadline:
+                    if NEWEST_SEEN is False:   # new day never appeared: still try the older days once
+                        log("New day never appeared - checking the other days once.")
+                        for day in days[1:]:
+                            handle_day(page, day, email, password, test_mode)
                     break
-                time.sleep(RETRY_EVERY_SECONDS)
+                time.sleep(WATCH_EVERY_SECONDS if NEWEST_SEEN is False else RETRY_EVERY_SECONDS)
             log("Finished.")
             return 0
         except Exception as e:
