@@ -63,6 +63,11 @@ WINDOWS = {
     "Saturday":  ("10:00", "20:00"),
     "Sunday":    ("10:00", "20:00"),
 }
+# Temporary hours: every playing day from the first date to the last (both included) uses
+# these instead of WINDOWS; after that the normal hours come back by themselves
+SPECIAL_WINDOWS = [
+    (dt.date(2026, 12, 19), dt.date(2027, 1, 3), ("08:00", "20:00")),
+]
 WANT_TWO_HOURS = True   # book 2 back-to-back slots on the same court when possible
 # fast mode: send the tennis page's own requests instead of clicking (click-through stays as
 # the backup). To switch it off, set this to False - or set CEPS_FAST=0 in the environment.
@@ -148,6 +153,9 @@ def parse_range(text):
 
 def window_for(day):
     lo, hi = WINDOWS[DAYS[day.weekday()]]
+    for first, last, hours in SPECIAL_WINDOWS:
+        if first <= day <= last:
+            lo, hi = hours
     f = lambda s: int(s[:2]) * 60 + int(s[3:])
     return f(lo), f(hi)
 
