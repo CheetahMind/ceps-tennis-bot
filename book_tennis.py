@@ -1,35 +1,33 @@
 """
-CEPS Louis-J.-Robichaud tennis auto-booker  (v3 - fast mode)
+CEPS Louis-J.-Robichaud tennis auto-booker  (v4 - times from HQ)
 
-Runs every night (GitHub Actions in the cloud, or the laptop's scheduled task). It:
-  1. signs in with the email/password in settings.txt (only this file knows them)
-  2. from just before midnight, watches only the new day (about twice a second in
-     fast mode) until it opens and logs the exact time it appeared
-  3. checks every open day (newest first) on Tennis 1, 2 and 3, skipping days
-     you already have a booking on
-  4. books the earliest 2-hour block (two back-to-back slots, same court) inside
-     your window, or 1 hour if no 2-hour block is free
-       Mon-Fri: 5pm-8pm   Sat/Sun: 10am-8pm
-  5. keeps watching/retrying the newest day for 30 minutes if nothing is free yet
-  6. writes what happened to booking_log.txt (+ screenshots folder)
+Runs every night on GitHub Actions. It:
+  1. reads when it may book from the Tennis bot page in HQ, and signs in to CEPS
+  2. signs in freshly at 11:58pm and reads the times once more at 11:59pm. From then on they
+     stay in memory: HQ isn't contacted again until all booking is done
+  3. watches only the new day until CEPS opens it. If the new day is off, it doesn't wait
+  4. books the earliest 2 hours in a row on one court inside that day's times, or 1 hour.
+     If someone takes the slot, it goes for the next best at once
+  5. then checks the other open days that are on
+  6. sends what happened to HQ. This repo is public, so nothing private is printed or saved here
+
+It never books on a day that is off, outside that day's times, or on a day that already has or
+had a booking (unless "Book again" was tapped in HQ). If the times couldn't be read, neither at
+the start nor at 11:59pm, it books nothing and the run fails, so GitHub sends an email.
 
 Fast mode (on by default, see USE_DIRECT_REQUESTS): instead of clicking through the
 page, the bot sends the same requests the CEPS tennis page sends by itself - "which
 dates are open", "which slots are free on this court" and the "Book Now" request -
 from the signed-in tennis page, with the page's own tools, so CEPS gets exactly what a
-click would send. No page reloads, all three courts are read at once, and a booking is
-one request, so it books within about a second of the new day appearing. If anything
-looks different from what is expected, the old click-through method takes over.
+click would send. If anything keeps looking different from what is expected, the old
+click-through method takes over.
 
 If the site ever shows its "Please Verify" robot-check box, the script does NOT
-try to get past it: it beeps, leaves the window open for 10 minutes so you can
-tick it yourself, and logs what happened. (In fast mode, if CEPS answers that it
-wants the robot check, the bot switches to the click-through method so that box
-shows up for you - it never tries to skip it.)
+try to get past it: on a computer it beeps and waits 10 minutes so you can tick it
+yourself; on GitHub it stops booking and says so in HQ.
 
-2_test_run.bat: signs in and finds a free slot, but never clicks "Book Now"
+"test" mode: signs in and finds a free slot, but never clicks "Book Now"
 (on CEPS that button books instantly) and never sends a booking request.
-Nothing gets booked.
 """
 import json
 import os
@@ -40,34 +38,28 @@ import datetime as dt
 import traceback
 from pathlib import Path
 
+from schedule import HQ, Schedule, ScheduleProblem
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout, Error as PWError
 
 # ----------------------------------------------------------------------------
 # Settings you might want to change
 # ----------------------------------------------------------------------------
 DAYS_AHEAD = 2                  # the site opens bookings 2 days after today
-RELEASE_TIME = dt.time(0, 0)    # start watching at midnight; books the moment the new day appears
 KEEP_TRYING_MINUTES = 30        # keep watching/retrying this long after midnight
+SIGN_IN_AT = dt.time(23, 58, 30)   # a fresh sign-in: CEPS signs you out after about 20 minutes
+REFRESH_AT = dt.time(23, 59)    # read the times for the last time
+REFRESH_SECONDS = 20            # ...and give up after this long (the times from the start still count)
+WATCH_FROM = dt.time(23, 59, 30)
+# Pauses between checks. Gentle on CEPS: quick only around the usual opening (12:00-12:05am) and
+# for the few seconds in which the new day's slots show up; over the night it asks less than before.
+WATCH_EVERY = 0.3               # until the new day appears...
+WATCH_QUICK_MINUTES = 6         # ...and slower once it is this long after midnight
+WATCH_LATER_EVERY = 1
+BURST_SECONDS, BURST_EVERY = 6, 0.25   # the new day is there: its slots usually show up within 2 seconds
+QUICK_RETRY_SECONDS, QUICK_RETRY_EVERY = 60, 1
 RETRY_EVERY_SECONDS = 15
-WATCH_EVERY_SECONDS = 0.5       # until the new day appears, re-check only that day (pause between checks)
-QUICK_RETRY_SECONDS = 60        # fast mode: for the first minute after the new day appears, if it isn't
-QUICK_RETRY_EVERY = 1           # booked yet, re-check only that day every second (not every 15 s)
+SLOW_DOWN_SECONDS = 15          # CEPS says "too many requests" or refuses one: leave it alone this long
 HUMAN_WAIT_MINUTES = 10         # how long to wait for you if a robot check shows up
-# Allowed playing window for each day (a slot must start and end inside it)
-WINDOWS = {
-    "Monday":    ("17:00", "20:00"),
-    "Tuesday":   ("17:00", "20:00"),
-    "Wednesday": ("17:00", "20:00"),
-    "Thursday":  ("17:00", "20:00"),
-    "Friday":    ("17:00", "20:00"),
-    "Saturday":  ("10:00", "20:00"),
-    "Sunday":    ("10:00", "20:00"),
-}
-# Temporary hours: every playing day from the first date to the last (both included) uses
-# these instead of WINDOWS; after that the normal hours come back by themselves
-SPECIAL_WINDOWS = [
-    (dt.date(2026, 12, 19), dt.date(2027, 1, 3), ("08:00", "20:00")),
-]
 WANT_TWO_HOURS = True   # book 2 back-to-back slots on the same court when possible
 # fast mode: send the tennis page's own requests instead of clicking (click-through stays as
 # the backup). To switch it off, set this to False - or set CEPS_FAST=0 in the environment.
@@ -84,17 +76,34 @@ TENNIS_URL = BASE + "/booking/1ecb69ef-e9f8-4cb4-bd8d-96ed3bf0c420"
 HERE = Path(__file__).resolve().parent
 LOG_FILE = HERE / "booking_log.txt"
 SHOTS = HERE / "screenshots"
+CI = bool(os.environ.get("CI"))   # on GitHub everything printed or uploaded is public
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 TIME_RANGE = re.compile(r"(\d{1,2}):(\d{2})\s*(AM|PM)?\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)", re.I)
 
 
 # ---------------------------------------------------------------- helpers ---
+LINES = []        # tonight's private log: goes to HQ
+
+
+def clock():
+    return dt.datetime.now()
+
+
 def log(msg):
-    line = f"{dt.datetime.now():%Y-%m-%d %H:%M:%S}  {msg}"
-    print(line, flush=True)
-    with open(LOG_FILE, "a", encoding="utf-8") as f:
-        f.write(line + "\n")
+    line = f"{clock():%Y-%m-%d %H:%M:%S}  {msg}"
+    LINES.append(line)
+    if not CI:
+        print(line, flush=True)
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
+def say(msg):
+    """For everyone to see (GitHub's public log): never times, days, courts or bookings."""
+    log(msg)
+    if CI:
+        print(msg, flush=True)
 
 
 def beep():
@@ -108,9 +117,9 @@ def beep():
 
 
 def read_settings():
-    import os
     if os.environ.get("CEPS_EMAIL") and os.environ.get("CEPS_PASSWORD"):
-        return {"EMAIL": os.environ["CEPS_EMAIL"], "PASSWORD": os.environ["CEPS_PASSWORD"]}
+        return {"EMAIL": os.environ["CEPS_EMAIL"], "PASSWORD": os.environ["CEPS_PASSWORD"],
+                "HQ_TENNIS": os.environ.get("HQ_TENNIS", "")}
     path = HERE / "settings.txt"
     if not path.exists():
         raise RuntimeError("settings.txt is missing - it must sit next to book_tennis.py")
@@ -127,6 +136,8 @@ def read_settings():
 
 
 def shot(page, name):
+    if CI:   # pictures from a public repo can be opened by others
+        return None
     SHOTS.mkdir(exist_ok=True)
     path = SHOTS / f"{dt.datetime.now():%Y%m%d-%H%M%S}-{name}.png"
     try:
@@ -151,13 +162,21 @@ def parse_range(text):
     return to_minutes(h1, m1, ap1 or ap2), to_minutes(h2, m2, ap2)
 
 
+SCHEDULE = None   # the Schedule in use; empty means: book nothing
+
+
 def window_for(day):
-    lo, hi = WINDOWS[DAYS[day.weekday()]]
-    for first, last, hours in SPECIAL_WINDOWS:
-        if first <= day <= last:
-            lo, hi = hours
-    f = lambda s: int(s[:2]) * 60 + int(s[3:])
-    return f(lo), f(hi)
+    if SCHEDULE is None or not SCHEDULE.may_book(day):
+        raise RuntimeError("this day may not be booked")
+    return SCHEDULE.window(day)
+
+
+def guard(day, text):
+    """The last check before every booking, whichever method makes it."""
+    lo, hi = window_for(day)
+    rng = parse_range(text)
+    if not rng or rng[0] < lo or rng[1] > hi or rng[1] <= rng[0]:
+        raise RuntimeError("this slot is outside the chosen times")
 
 
 def fmt(mins):
@@ -205,13 +224,6 @@ def login(page, email, password):
         shot(page, "login-failed")
         raise RuntimeError("Login failed - check EMAIL and PASSWORD in settings.txt")
     log("Signed in.")
-
-
-def upcoming_count(page):
-    page.goto(BASE + "/booking", wait_until="domcontentloaded")
-    settle(page, 800)
-    m = re.search(r"Upcoming\s*\((\d+)\)", page.inner_text("body"))
-    return int(m.group(1)) if m else None
 
 
 def open_tennis(page, email, password):
@@ -340,6 +352,7 @@ def book_one(page, day, court, slot_text, email, password, fresh=False):
     """Click Book Now on one slot. True if CEPS says it worked.
     fresh=True: the page is already showing this day (right after the scan), so skip
     reloading it - saves a few seconds on the first booking."""
+    guard(day, slot_text)
     if not fresh:
         open_tennis(page, email, password)
     if not pick_date(page, day) or not pick_court(page, court, COURTS[court]):
@@ -357,6 +370,10 @@ def book_one(page, day, court, slot_text, email, password, fresh=False):
     while time.time() < end and success.count() == 0 and not robot_check_showing(page):
         page.wait_for_timeout(150)
     if robot_check_showing(page):
+        if CI:   # nobody is there to tick it, and the bot never tries to get past it
+            RESULT["robot"] = True
+            log("  CEPS is asking for its robot check - stopping here")
+            return False
         log(f"The site is asking for a robot check. Waiting {HUMAN_WAIT_MINUTES} min "
             f"for you to tick it and press Confirm...")
         beep()
@@ -381,8 +398,20 @@ def robot_check_showing(page):
         return False
 
 
-NEWEST_DAY = None
-NEWEST_SEEN = None
+RESULT = {"booked": [], "robot": False, "seen": None}   # for the report
+NOTES = {}    # day -> what the report tells HQ about it
+
+
+def note_booked(day, court, ranges, fresh):
+    d = {"date": day.isoformat(), "state": "booked", "fresh": fresh}
+    if ranges:
+        hm = lambda m: f"{m // 60:02d}:{m % 60:02d}"
+        d.update(court=court.split()[-1], start=hm(min(a for a, _ in ranges)), end=hm(max(b for _, b in ranges)))
+    NOTES[day] = d
+
+
+def label_of(day):
+    return f"{DAYS[day.weekday()]} {date_text(day)}"
 
 
 # --------------------------------------------------------------- fast mode ---
@@ -403,9 +432,10 @@ BOOKING_ID = TENNIS_URL.rsplit("/", 1)[1]
 class DirectProblem(Exception):
     """Fast mode can't be used for this step - the click-through method takes over."""
 
-    def __init__(self, msg, signed_out=False):
+    def __init__(self, msg, signed_out=False, slow=False):
         super().__init__(msg)
         self.signed_out = signed_out
+        self.slow = slow   # CEPS wants fewer requests
 
 
 class FastMode:
@@ -503,7 +533,7 @@ _RESERVE_JS = """async (data) => {
 
 
 def now_ms():
-    return dt.datetime.now().strftime("%H:%M:%S.%f")[:-3]
+    return clock().strftime("%H:%M:%S.%f")[:-3]
 
 
 def fast_ready(page, email, password):
@@ -528,7 +558,8 @@ def fast_get(page, urls, what):
         if r.get("signin") or "/account/signin" in (r.get("finalUrl") or "").lower():
             raise DirectProblem("signed out", signed_out=True)
         if r["status"] != 200:
-            raise DirectProblem(f"{r['url']} answered {r['status']} {r.get('error', '')}".strip())
+            raise DirectProblem(f"{r['url']} answered {r['status']} {r.get('error', '')}".strip(),
+                                slow=r["status"] in (403, 429))
     return res
 
 
@@ -555,9 +586,11 @@ def fast_reserve(page, day, court, slot, test_mode):
     Returns "booked", "taken", "robot" (CEPS wants its robot check) or "unclear"."""
     if test_mode:
         raise RuntimeError("test runs never send booking requests")
+    guard(day, slot["text"])
     data = {"bId": BOOKING_ID, "fId": COURTS[court], "aId": slot["aId"], "tsId": slot["tsId"],
             "tsiId": slot["tsiId"], "y": str(day.year), "m": str(day.month), "d": str(day.day),
             "t": "", "v": 0}
+    sent = now_ms()
     try:
         r = page.evaluate(_RESERVE_JS, data)
     except PWError as e:
@@ -565,7 +598,7 @@ def fast_reserve(page, day, court, slot, test_mode):
         return "unclear"
     j = r.get("json") if isinstance(r.get("json"), dict) else {}
     log(f"  booking request for {slot['text']} on {court}: HTTP {r['status']} in {r['ms']} ms"
-        f" (answer at {now_ms()}) -> {json.dumps(j)[:200] if j else repr(r.get('text', ''))[:200]}")
+        f" (sent {sent}, answer {now_ms()}) -> {json.dumps(j)[:200] if j else repr(r.get('text', ''))[:200]}")
     if r["status"] == 200 and j.get("Success") is True:
         return "booked"
     if j.get("ErrorCode") == 100:
@@ -627,288 +660,419 @@ def fast_plan(courts, day):
     return per_court, slot_info
 
 
-def handle_day(page, day, email, password, test_mode, quiet=False):
-    """Returns True when this day is done (booked now, or already had a booking)."""
+def look(page, day):
+    """Read all courts for one open day. Returns (courts, plan, slot ids, ms); notes what is booked."""
+    courts, ms = fast_slots(page, day)
+    mine = {n: [r for r in map(parse_range, c["bookedTimes"]) if r] for n, c in courts.items() if c["bookedTimes"]}
+    if mine:
+        court = next(iter(mine))
+        note_booked(day, court, mine[court], fresh=False)
+        return courts, "booked", {}, ms
+    if day in SCHEDULE.hold:
+        if day > clock().date() or clock().hour < 6:   # later today it may simply be over
+            NOTES[day] = {"date": day.isoformat(), "state": "gone"}
+        return courts, None, {}, ms
+    per_court, slot_info = fast_plan(courts, day)
+    return courts, best_plan(per_court), slot_info, ms
+
+
+def log_courts(day, courts, ms):
+    log(f"{label_of(day)}: " + "; ".join(
+        f"{n} free: {', '.join(s['text'] for s in c['open']) or 'none'}" for n, c in courts.items()) + f"  ({ms} ms)")
+
+
+def fast_book(page, day, courts, plan, slot_info, ms, email, password):
+    """Send the booking requests at once; everything else (even logging) comes after the first one.
+    A slot that turns out to be taken: the next best from the same reading at once, then read again."""
+    first_read, rereads = (courts, ms), 0
+    while plan:
+        court, texts, a, b = plan
+        got, why = [], None
+        for t in texts:
+            why = fast_reserve(page, day, court, slot_info[(court, t)], False)
+            if why == "unclear":
+                why = fast_recheck(page, day, court, t)
+            if why != "booked":
+                break
+            got.append(t)
+        if first_read:
+            log_courts(day, *first_read)
+            first_read = None
+        if why == "unclear" and not got:   # one try the old way, for this slot only
+            log("  no clear answer - trying the click-through method for this slot")
+            try:
+                if book_one(page, day, court, t, email, password):
+                    got.append(t)
+            except Exception as e:
+                log(f"  that didn't work either: {type(e).__name__}")
+        if got:
+            log(f"BOOKED: {court}, {label_of(day)}, {' + '.join(got)}")
+            if len(got) < len(texts):
+                log("  (only got the first hour - the second one couldn't be booked)")
+            note_booked(day, court, [parse_range(t) for t in got], fresh=True)
+            RESULT["booked"].append(f"{court} on {label_of(day)}, {fmt(a)}-{fmt(parse_range(got[-1])[1])}")
+            AFTER.append(lambda: picture(page, day, court, email, password))
+            return True
+        if why == "robot":
+            RESULT["robot"] = True
+            log("  CEPS wants its robot check for this booking - not trying to get around it")
+            return False
+        if why != "taken":
+            return False
+        TAKEN.add((day, court, t))
+        log(f"  {t} on {court} was taken by someone else - going for the next best")
+        per_court, slot_info = fast_plan(courts, day)
+        plan = best_plan(per_court)
+        if not plan and rereads < 2:
+            rereads += 1
+            courts, plan, slot_info, ms = look(page, day)
+            if plan == "booked":
+                return True
+    return False
+
+
+AFTER = []   # pictures and the like: only once all booking is done
+
+
+def picture(page, day, court, email, password):
+    if CI:
+        return
+    open_tennis(page, email, password)
+    if pick_date(page, day) and pick_court(page, court, COURTS[court]):
+        shot(page, "booked")
+
+
+def handle_day(page, day, email, password, test_mode):
+    """One look at one day, and book it if something is free. True when the day is done."""
+    if not SCHEDULE.is_on(day):
+        log(f"{label_of(day)}: off - not booking")
+        return True
+    if RESULT["robot"]:
+        return False
     if FAST.on:
-        try:
-            return handle_day_fast(page, day, email, password, test_mode, quiet)
-        except DirectProblem as e:
-            FAST.problem(e)
-        except PWError as e:   # e.g. the page was busy reloading
-            FAST.problem(DirectProblem(f"browser error: {str(e).splitlines()[0][:150]}"))
+        for go in (1, 2):
+            try:
+                fast_ready(page, email, password)
+                if date_text(day) not in fast_open_dates(page):
+                    log(f"{label_of(day)}: not open yet")
+                    return False
+                if day == NEWEST_DAY:
+                    RESULT["seen"] = RESULT["seen"] or now_ms()
+                courts, plan, slot_info, ms = look(page, day)
+                if plan == "booked" or day in SCHEDULE.hold or not plan or test_mode:
+                    log_courts(day, courts, ms)
+                    if plan == "booked":
+                        log("  there already is a booking - skipping")
+                    elif day in SCHEDULE.hold:
+                        log("  this day had a booking that no longer shows - leaving the day alone")
+                    elif not plan:
+                        log("  nothing free in the chosen times")
+                    else:
+                        court, texts, a, b = plan
+                        log(f"  TEST: would book {court}, {fmt(a)}-{fmt(b)}  (not clicked - nothing booked)")
+                    if test_mode:
+                        compare(page, day, courts, email, password)
+                    return plan == "booked" or day in SCHEDULE.hold
+                return fast_book(page, day, courts, plan, slot_info, ms, email, password)
+            except (DirectProblem, PWError) as e:
+                e = as_problem(e)
+                log(f"  fast mode: {e}")
+                if e.signed_out:
+                    open_tennis(page, email, password)
+                elif e.slow:
+                    time.sleep(SLOW_DOWN_SECONDS)
+                elif go == 2 and FAST.on:
+                    FAST.problem(e)
+    if not SCHEDULE.may_book(day):
+        return True
     return handle_day_click(page, day, email, password, test_mode)
 
 
-def handle_day_fast(page, day, email, password, test_mode, quiet=False):
-    """quiet=True: a quick re-check just after the new day appeared - logs only when
-    something is free (or every 10 seconds), so the log stays short."""
-    global NEWEST_SEEN
-    label = f"{DAYS[day.weekday()]} {date_text(day)}"
-    fast_ready(page, email, password)
-    open_dates = fast_open_dates(page)
-    FAST.checks += 1
-    if date_text(day) not in open_dates:
-        # while watching for the new day this runs about twice a second - log it now and then
-        if NEWEST_SEEN is not False or FAST.every("not-open", 10):
-            log(f"{label}: not open yet")
-        return False
-    if NEWEST_SEEN is False and day == NEWEST_DAY:
-        NEWEST_SEEN = True
-        log(f"*** {label} opened for booking (seen at {now_ms()}, after {FAST.checks} quick checks)")
-    lo, hi = window_for(day)
-    courts, ms = fast_slots(page, day)
-    if any(r["bookedTimes"] for r in courts.values()):
-        log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
-        log(f"  you already have a booking on {label} - skipping")
-        return True
-    per_court, slot_info = fast_plan(courts, day)
-    plan = best_plan(per_court)
-    if quiet and not plan and not FAST.every("quiet", 10):
-        return False
-    log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
-    for name, r in courts.items():
-        every = [s["text"] for s in r["open"]]
-        log(f"  {name}: {len(per_court[name])} free slot(s) in your window"
-            f" | free all day: {', '.join(every) if every else 'none'}")
-    log(f"  (fast mode: all {len(courts)} courts read at once in {ms} ms)")
+def compare(page, day, courts, email, password):
+    """Test runs: does the click-through method see the same?"""
+    seen = click_look(page, day, email, password)
+    fast_seen = {n: {"booked": bool(r["bookedTimes"]), "open": [s["text"] for s in r["open"]]} for n, r in courts.items()}
+    log("  TEST check: the click-through method sees " +
+        ("exactly the same" if seen == fast_seen else f"something DIFFERENT: {seen}"))
 
-    if test_mode:   # compare with what the click-through method sees, then stop
-        if plan:
-            court, texts, a, b = plan
-            log(f"  TEST: would book {court}, {label}, {fmt(a)}-{fmt(b)}  (not clicked - nothing booked)")
-            for t in texts:
-                s = slot_info[(court, t)]
-                log(f"  TEST: booking request it would send for {t}: POST /booking/reserve "
-                    f"bId={BOOKING_ID} fId={COURTS[court]} aId={s['aId']} tsId={s['tsId']} "
-                    f"tsiId={s['tsiId']} y={day.year} m={day.month} d={day.day} t= v=0  (NOT sent)")
-        else:
-            log(f"  nothing free in your window")
-        t0 = time.time()
-        seen = click_look(page, day, email, password)
-        secs = time.time() - t0
-        fast_seen = {n: {"booked": bool(r["bookedTimes"]), "open": [s["text"] for s in r["open"]]}
-                     for n, r in courts.items()}
-        if seen == fast_seen:
-            log(f"  TEST check: the click-through method sees exactly the same on all courts "
-                f"(it needed {secs:.1f}s to look, fast mode {ms / 1000:.1f}s)")
-        else:
-            log(f"  TEST check: DIFFERENT - click-through sees {seen}, fast mode sees {fast_seen}")
-        return plan is not None
 
-    if not plan:
-        log(f"  nothing free in your window")
-        return False
-    for round_no in range(3):   # someone took it first: look again at once, go for the next best
-        if round_no:
-            courts, ms = fast_slots(page, day)
-            if any(r["bookedTimes"] for r in courts.values()):
-                log(f"  you have a booking on {label} now - stopping")
-                return True
-            per_court, slot_info = fast_plan(courts, day)
-            plan = best_plan(per_court)
-            if not plan:
-                log(f"  looked again ({ms} ms): nothing else free in your window")
-                break
-            log(f"  looked again ({ms} ms): next best is {plan[0]}, {fmt(plan[2])}-{fmt(plan[3])}")
-        court, texts, a, b = plan
-        desc = f"{court}, {label}, {fmt(a)}-{fmt(b)}"
-        got, taken = [], False
-        for i, t in enumerate(texts):
-            result = fast_reserve(page, day, court, slot_info[(court, t)], test_mode)
-            if result == "unclear":
-                result = fast_recheck(page, day, court, t)
-            if result == "booked":
-                got.append(t)
-                continue
-            if result == "taken":
-                log(f"  {t} on {court} was taken meanwhile")
-                TAKEN.add((day, court, t))
-                taken = True
-                break
-            if result == "robot":
-                log("  CEPS wants its robot check (\"Please Verify\") for this booking - not trying to get "
-                    "around it; switching to the click-through method so the box shows up for you")
-            else:
-                log("  no clear answer - trying the click-through method for this slot")
-            for t2 in texts[i:]:   # click-through takes over for this slot and the rest
-                try:
-                    ok = book_one(page, day, court, t2, email, password)
-                except Exception as e:   # keep going, so what did get booked is still reported
-                    log(f"  click-through booking of {t2} failed: {str(e).splitlines()[0][:150]}")
-                    ok = False
-                if ok:
-                    got.append(t2)
-                else:
-                    break
-            break
-        if got:
-            log(f"BOOKED: {court}, {label}, {' + '.join(got)}")
-            if len(got) < len(texts):
-                log("  (only got the first hour - the second one couldn't be booked)")
-            try:   # a picture of the page showing the booking, like the click-through method takes
-                open_tennis(page, email, password)
-                if pick_date(page, day) and pick_court(page, court, COURTS[court]):
-                    shot(page, "booked")
-            except Exception:
-                pass
-            return True
-        if not taken:   # robot check or no clear answer: the click-through method already had its go
-            break
-    log(f"  couldn't book {desc} - see screenshots")
-    return False
+def as_problem(e):
+    return e if isinstance(e, DirectProblem) else DirectProblem(f"browser error: {str(e).splitlines()[0][:150]}")
 
 
 def handle_day_click(page, day, email, password, test_mode):
-    """The original click-through method (and the backup for fast mode)."""
-    label = f"{DAYS[day.weekday()]} {date_text(day)}"
+    """The original click-through method (the backup for fast mode)."""
     open_tennis(page, email, password)
     if not pick_date(page, day):
-        log(f"{label}: not open yet")
         return False
-    global NEWEST_SEEN
-    if NEWEST_SEEN is False and day == NEWEST_DAY:
-        NEWEST_SEEN = True
-        log(f"*** {label} opened for booking (seen at {dt.datetime.now():%H:%M:%S})")
-    lo, hi = window_for(day)
-    log(f"{label} (window {fmt(lo)}-{fmt(hi)}):")
+    if RESULT["seen"] is None and day == NEWEST_DAY:
+        RESULT["seen"] = now_ms()
+        log(f"*** {label_of(day)} opened for booking (seen at {now_ms()})")
     status, plan = scan_day(page, day)
     if status == "booked":
-        log(f"  you already have a booking on {label} - skipping")
+        log("  there already is a booking - skipping")
+        note_booked(day, "", [], fresh=False)
         return True
     if not plan:
-        log(f"  nothing free in your window")
+        log("  nothing free in the chosen times")
         return False
     court, texts, a, b = plan
-    desc = f"{court}, {label}, {fmt(a)}-{fmt(b)}"
     if test_mode:
-        log(f"  TEST: would book {desc}  (not clicked - nothing booked)")
+        log(f"  TEST: would book {court}, {fmt(a)}-{fmt(b)}  (not clicked - nothing booked)")
         return True
     got = []
     for i, t in enumerate(texts):
-        if book_one(page, day, court, t, email, password, fresh=(i == 0)):
-            got.append(t)
-        else:
+        if not book_one(page, day, court, t, email, password, fresh=(i == 0)):
             break
+        got.append(t)
     if got:
-        log(f"BOOKED: {court}, {label}, {' + '.join(got)}")
-        if len(got) < len(texts):
-            log("  (only got the first hour - the second one couldn't be booked)")
+        log(f"BOOKED: {court}, {label_of(day)}, {' + '.join(got)}")
+        note_booked(day, court, [parse_range(t) for t in got], fresh=True)
+        RESULT["booked"].append(f"{court} on {label_of(day)}, {fmt(a)}-{fmt(parse_range(got[-1])[1])}")
         return True
-    log(f"  couldn't book {desc} - see screenshots")
+    log("  couldn't book it")
     return False
 
 
-def watch_and_book(page, days, email, password, test_mode, deadline):
-    """The passes: watch for the new day (days[0]), book it, keep retrying until it is
-    done or the deadline passes; the older days are tried along the way."""
-    done = set()
-    attempt = 0
-    seen_at = None   # when the new day was first seen
+NEWEST_DAY = None
 
-    def quick():   # fast mode, just after the new day appeared, while it isn't booked yet
-        return (FAST.on and seen_at is not None and days[0] not in done
-                and time.time() - seen_at < QUICK_RETRY_SECONDS)
 
-    while True:
-        attempt += 1
-        # fast mode checks about twice a second while waiting for the new day (and every
-        # second just after it appears): only log a pass line every 10 seconds then
-        if not (FAST.on and (NEWEST_SEEN is False or quick())) or FAST.every("pass", 10):
-            log(f"--- pass {attempt}")
-        for day in days:
-            if day in done:
+def carry_on(what, *args):
+    """Slower steps that may fail (signing in again, clicking): one failure must not end the night."""
+    try:
+        return what(*args)
+    except Exception as e:
+        log(f"  {what.__name__} failed ({type(e).__name__}) - carrying on")
+        time.sleep(1)
+        return None
+
+
+def watch_pause(midnight):
+    return WATCH_EVERY if (clock() - midnight).total_seconds() < WATCH_QUICK_MINUTES * 60 else WATCH_LATER_EVERY
+
+
+def watch_new_day(page, day, email, password, midnight, others):
+    """Watch for the new day, book it the moment its slots show up, keep trying until 12:30am.
+    others(): checks the other days; runs once, only when the new day no longer needs every second."""
+    label, deadline = label_of(day), midnight + dt.timedelta(minutes=KEEP_TRYING_MINUTES)
+    seen_at, ready, misses, looks = None, False, 0, 0
+    while clock() < deadline and not RESULT["robot"]:
+        if not FAST.on:   # the backup: clicking through the page
+            if carry_on(handle_day_click, page, day, email, password, False):
+                return True
+            seen_at = seen_at or (time.monotonic() if RESULT["seen"] else None)
+        else:
+            try:
+                if not ready:
+                    fast_ready(page, email, password)
+                    ready = True
+                if seen_at is None:
+                    FAST.checks += 1
+                    if date_text(day) not in fast_open_dates(page):
+                        misses = 0
+                        if FAST.every("not-open", 60):
+                            log(f"{label}: not open yet")
+                        time.sleep(watch_pause(midnight))
+                        continue
+                    seen_at, RESULT["seen"] = time.monotonic(), now_ms()
+                courts, plan, slot_info, ms = look(page, day)   # from here only the 3 courts, no dates
+                looks += 1
+                if plan == "booked":
+                    log(f"{label}: there already is a booking")
+                    return True
+                if plan:
+                    done = fast_book(page, day, courts, plan, slot_info, ms, email, password)
+                    log(f"*** {label} opened for booking (seen at {RESULT['seen']}, after {FAST.checks} checks; "
+                        f"free slots on look {looks})")
+                    if done:
+                        return True
+                elif FAST.every("empty", 30):
+                    log_courts(day, courts, ms)
+                misses = 0
+            except (DirectProblem, PWError) as e:
+                e, ready, misses = as_problem(e), False, misses + 1
+                log(f"  fast mode: {e}")
+                if e.signed_out:
+                    carry_on(open_tennis, page, email, password)
+                elif e.slow:
+                    time.sleep(SLOW_DOWN_SECONDS)
+                elif misses < 3:   # a hiccup: the same again beats the slow way
+                    ready = True
+                    time.sleep(BURST_EVERY * misses)
+                else:
+                    misses = 0
+                    FAST.problem(e)
+                    if carry_on(handle_day_click, page, day, email, password, False):
+                        return True
                 continue
-            # until the new day appears - and while re-checking it quickly just after -
-            # watch only that day and skip the older days, so no time is lost
-            if (NEWEST_SEEN is False or quick()) and day != days[0]:
-                continue
-            if handle_day(page, day, email, password, test_mode, quiet=quick()):
-                done.add(day)
-            if NEWEST_SEEN is True and seen_at is None:
-                seen_at = time.time()
-        # keep retrying only for the newly opened day
-        if days[0] in done or time.time() >= deadline:
-            if NEWEST_SEEN is False:   # new day never appeared: still try the older days once
-                log("New day never appeared - checking the other days once.")
-                for day in days[1:]:
-                    handle_day(page, day, email, password, test_mode)
-            break
-        time.sleep(WATCH_EVERY_SECONDS if NEWEST_SEEN is False
-                   else QUICK_RETRY_EVERY if quick() else RETRY_EVERY_SECONDS)
+        since = time.monotonic() - seen_at if seen_at else 0
+        if seen_at and since >= QUICK_RETRY_SECONDS and others:
+            others()
+            others, ready = None, False
+        time.sleep(watch_pause(midnight) if not seen_at else BURST_EVERY if since < BURST_SECONDS
+                   else QUICK_RETRY_EVERY if since < QUICK_RETRY_SECONDS else RETRY_EVERY_SECONDS)
+    if seen_at is None:
+        log(f"{label} never opened")
+    return False
 
 
 # ------------------------------------------------------------------- main ---
+def sleep_until(when):
+    wait = (when - clock()).total_seconds()
+    if wait > 0:
+        time.sleep(wait)
+
+
+def sign_in_again(page, email, password):
+    """A full new sign-in, so CEPS's 20 minutes start now."""
+    page.context.clear_cookies()
+    for go in (1, 2, 3):
+        try:
+            login(page, email, password)
+            open_tennis(page, email, password)
+            return
+        except Exception as e:
+            log(f"  signing in again, try {go}: {type(e).__name__}")
+            if go == 3:
+                raise
+            time.sleep(3)
+
+
+def load_times(hq, seconds, which):
+    global SCHEDULE
+    try:
+        SCHEDULE = hq.load(seconds)
+        say(f"Times loaded from HQ ({which}).")
+        return True
+    except ScheduleProblem as e:
+        say(f"Couldn't load the times from HQ ({which}): {e}.")
+        return False
+
+
+def night(page, hq, days, midnight, nightly, test_mode, email, password):
+    """The whole evening, in order. Returns True when nothing went wrong."""
+    global NEWEST_DAY
+    NEWEST_DAY = days[0]
+    before = nightly and clock() < midnight
+    at = lambda t: dt.datetime.combine(midnight.date() - dt.timedelta(days=1), t)
+    load_times(hq, 60 if before and clock() < at(SIGN_IN_AT) - dt.timedelta(minutes=2) else REFRESH_SECONDS, "at the start")
+    if before:
+        if clock() < at(SIGN_IN_AT):
+            carry_on(login, page, email, password)   # early, so a wrong password shows up in the log
+            sleep_until(at(SIGN_IN_AT))
+        sign_in_again(page, email, password)
+        if clock() < at(REFRESH_AT) or SCHEDULE is None:
+            sleep_until(at(REFRESH_AT))
+            load_times(hq, REFRESH_SECONDS, "at 11:59pm")
+    if SCHEDULE is None:
+        RESULT["problem"] = "The bot couldn't read your times, so it booked nothing."
+        return False
+    if not before:
+        login(page, email, password)
+
+    def the_rest():
+        for day in days[1:]:
+            carry_on(handle_day, page, day, email, password, test_mode)
+
+    if not nightly:
+        for day in days:
+            handle_day(page, day, email, password, test_mode)
+    elif not SCHEDULE.may_book(days[0]):
+        log(f"{label_of(days[0])} is off, so there is nothing to wait for.")
+        the_rest()
+    else:
+        if before:
+            sleep_until(at(WATCH_FROM))
+        left = [the_rest]
+        others = lambda: left.pop()() if left else None
+        watch_new_day(page, days[0], email, password, midnight, others)
+        others()
+    return not RESULT["robot"]
+
+
+def result_text(days, ok):
+    if RESULT.get("problem"):
+        return RESULT["problem"]
+    if RESULT["booked"]:
+        text = "Booked " + " and ".join(RESULT["booked"]) + "."
+    elif not ok:
+        text = "Nothing booked."
+    elif SCHEDULE.may_book(days[0]):
+        text = f"Nothing booked. {label_of(days[0])} " + ("had nothing free in your times." if RESULT["seen"] else "wasn't open.")
+    else:
+        text = f"Nothing booked. {label_of(days[0])} was off."
+    return text + (" CEPS asked for its robot check, so the bot stopped." if RESULT["robot"] else "")
+
+
 def main():
     mode = sys.argv[1].lower() if len(sys.argv) > 1 else ""
     test_mode = mode == "test"
     midnight_mode = mode == "midnight"   # started by the 11pm alarm: wait for midnight
     s = read_settings()
     email, password = s["EMAIL"], s["PASSWORD"]
-
-    import os
-    now = dt.datetime.now()
+    now = clock()
     # an evening start means "wait for midnight" - for scheduled runs and the 11pm
     # alarm; a manual "book" run books straight away
-    evening = now.hour >= 12 and (midnight_mode or
-                                  os.environ.get("GITHUB_EVENT_NAME", "schedule") == "schedule")
+    event = os.environ.get("GITHUB_EVENT_NAME", "schedule")
+    evening = now.hour >= 12 and not test_mode and (midnight_mode or event == "schedule")
     base_day = now.date() + dt.timedelta(days=1) if evening else now.date()
-    release = dt.datetime.combine(base_day, RELEASE_TIME) - dt.timedelta(seconds=30)
+    midnight = dt.datetime.combine(base_day, dt.time())
     nightly = (not test_mode) and (evening or (now.hour == 0 and now.minute < 30))
     # the night this run belongs to = the date right after midnight
-    report_name = None if test_mode else (base_day.isoformat() if nightly else now.date().isoformat())
-    scheduled = os.environ.get("CI") and (midnight_mode or os.environ.get("GITHUB_EVENT_NAME") == "schedule")
-    if scheduled:
+    night_name = base_day.isoformat() if nightly else now.date().isoformat()
+    if CI and (midnight_mode or os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
         # GitHub starts several copies each evening (its timing is unreliable);
         # only the first one does the work.
-        if (HERE / "reports" / f"{report_name}.md").exists():
-            print(f"Tonight ({report_name}) was already handled by an earlier run - nothing to do.")
+        if (HERE / "reports" / f"{night_name}.md").exists():
+            print("Tonight was already handled by an earlier run - nothing to do.")
             return 0
-        if nightly and (release - now).total_seconds() > 5 * 3600:
+        if nightly and (midnight - now).total_seconds() > 5 * 3600:
             print("Too early to start waiting - a later scheduled run will handle tonight.")
             return 0
-    (HERE / "run_info.txt").write_text(
-        f"type={'nightly' if nightly else ('test' if test_mode else 'daytime')}\n"
-        f"report={report_name or ''}\nstarted={now:%Y-%m-%d %H:%M:%S}\n", encoding="utf-8")
+    if not test_mode:
+        (HERE / "run_info.txt").write_text(f"report={night_name}\n", encoding="utf-8")
     # newest day first (it just opened), then the earlier ones
     days = [base_day + dt.timedelta(days=k) for k in range(DAYS_AHEAD, -1, -1)]
-    global NEWEST_DAY, NEWEST_SEEN
-    NEWEST_DAY, NEWEST_SEEN = days[0], (False if nightly else None)
-
     log("=" * 60)
-    log(f"{'TEST RUN (will not book)' if test_mode else 'Booking run'}: checking "
-        + ", ".join(date_text(d) for d in days))
-
-    with sync_playwright() as p:
-        # visible window, so you can step in if the site ever asks for a robot check
-        import os
-        browser = p.chromium.launch(headless=bool(os.environ.get("CI")))
-        page = browser.new_page(viewport={"width": 480, "height": 900})
-        page.set_default_timeout(20_000)
-        if test_mode:   # extra safety: a test run can never send a booking request
-            def never_book(route, request):
-                log("TEST GUARD: stopped a booking request before it left - test runs never book")
-                route.abort()
-            page.route(lambda url: "/booking/reserve" in url.lower(), never_book)
-        log("Fast mode: " + ("on (sends the tennis page's own requests; click-through is the backup)"
-                             if FAST.on else "off (click-through method only)"))
-        try:
-            login(page, email, password)
-            if nightly and dt.datetime.now() < release:
-                wait = (release - dt.datetime.now()).total_seconds() + 3
-                log(f"Waiting {int(wait)}s until just before midnight...")
-                time.sleep(max(0, wait))
-                login(page, email, password)
-
-            deadline = time.time() + (KEEP_TRYING_MINUTES * 60 if nightly else 0)
-            watch_and_book(page, days, email, password, test_mode, deadline)
-            log("Finished.")
-            return 0
-        except Exception as e:
-            log(f"ERROR: {e}")
-            shot(page, "error")
-            return 2
-        finally:
-            browser.close()
+    say("Test run: looks only, never books." if test_mode else "Booking run.")
+    ok, hq = False, None
+    try:
+        hq = HQ(s.get("HQ_TENNIS"))
+        with sync_playwright() as p:
+            # visible window on a computer, so you can step in if the site asks for a robot check
+            browser = p.chromium.launch(headless=CI)
+            try:
+                page = browser.new_page(viewport={"width": 480, "height": 900})
+                page.set_default_timeout(20_000)
+                if test_mode:   # extra safety: a test run can never send a booking request
+                    page.route(lambda url: "/booking/reserve" in url.lower(), lambda route, _: route.abort())
+                ok = night(page, hq, days, midnight, nightly, test_mode, email, password)
+                for job in AFTER:
+                    try:
+                        job()
+                    except Exception:
+                        pass
+            finally:
+                browser.close()
+    except Exception as e:   # the details can hold private things: they only go to HQ
+        log("ERROR: " + traceback.format_exc()[-3000:].replace(email, "<email>").replace(password, "<password>"))
+        ok = False
+        RESULT.setdefault("problem", f"Something went wrong{', but it did book ' + ' and '.join(RESULT['booked']) if RESULT['booked'] else ''}: "
+                          + ("CEPS sign-in failed." if "Login failed" in str(e) else f"{type(e).__name__}."))
+    say("Finished." if ok else "Finished with a problem. The details are in HQ.")
+    if test_mode and not CI:
+        return 0 if ok else 2
+    try:
+        if hq is None:
+            raise ScheduleProblem("the HQ_TENNIS secret is missing or incomplete")
+        # a test shows up under tonight, so it doesn't replace last night; tonight's run replaces it
+        shown = (now.date() + dt.timedelta(days=1)).isoformat() if test_mode else night_name
+        hq.report()({"night": shown, "ok": ok, "log": "\n".join(LINES), "days": list(NOTES.values()),
+                     "result": ("Test: " if test_mode else "") + result_text(days, ok)})
+    except ScheduleProblem as e:
+        print(f"Couldn't send the report to HQ: {e}.")
+        return 3
+    return 0 if ok else 2
 
 
 if __name__ == "__main__":

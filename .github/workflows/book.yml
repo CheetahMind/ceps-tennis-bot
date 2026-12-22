@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write   # to save the nightly report into the repo
+  contents: write   # to save the note that tonight was handled
 
 jobs:
   book:
@@ -38,6 +38,7 @@ jobs:
       TZ: America/Halifax
       CEPS_EMAIL: ${{ secrets.CEPS_EMAIL }}
       CEPS_PASSWORD: ${{ secrets.CEPS_PASSWORD }}
+      HQ_TENNIS: ${{ secrets.HQ_TENNIS }}   # where the times come from: made on the Tennis bot page in HQ
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,10 +50,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run the bot
         run: python book_tennis.py ${{ github.event.inputs.mode }}
-      - name: Write the review report
+      - name: Write the public note
         if: always()
         run: python report.py >> "$GITHUB_STEP_SUMMARY"
-      - name: Save the report in the repo
+      - name: Save the note in the repo
         if: always()
         run: |
           [ -d reports ] || exit 0
@@ -62,13 +63,3 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Report $(date +%Y-%m-%d_%H%M)"
           for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && break; sleep 5; done
-      - name: Save log and screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: booking-log
-          path: |
-            booking_log.txt
-            screenshots/
-          retention-days: 14
-          if-no-files-found: ignore
