@@ -669,7 +669,8 @@ def look(page, day):
         note_booked(day, court, mine[court], fresh=False)
         return courts, "booked", {}, ms
     if day in SCHEDULE.hold:
-        NOTES[day] = {"date": day.isoformat(), "state": "gone"}
+        if day > clock().date() or clock().hour < 6:   # later today it may simply be over
+            NOTES[day] = {"date": day.isoformat(), "state": "gone"}
         return courts, None, {}, ms
     per_court, slot_info = fast_plan(courts, day)
     return courts, best_plan(per_court), slot_info, ms
@@ -755,13 +756,15 @@ def handle_day(page, day, email, password, test_mode):
                 if date_text(day) not in fast_open_dates(page):
                     log(f"{label_of(day)}: not open yet")
                     return False
+                if day == NEWEST_DAY:
+                    RESULT["seen"] = RESULT["seen"] or now_ms()
                 courts, plan, slot_info, ms = look(page, day)
                 if plan == "booked" or day in SCHEDULE.hold or not plan or test_mode:
                     log_courts(day, courts, ms)
                     if plan == "booked":
                         log("  there already is a booking - skipping")
                     elif day in SCHEDULE.hold:
-                        log("  the booking for this day is gone - leaving the day alone")
+                        log("  this day had a booking that no longer shows - leaving the day alone")
                     elif not plan:
                         log("  nothing free in the chosen times")
                     else:

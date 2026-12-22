@@ -63,6 +63,7 @@ def case(name):
     if name.startswith(('look','robot')) is False and len(got(f))>12: bad.append('too many tries')
     if name.startswith('robot') and len(got(f))!=1: bad.append(f'{len(got(f))} requests after a robot check')
     if name.startswith('look') and got(f): bad.append('a test sent a booking request')
+    if name.startswith('look') and 'nothing free' in f.reports[0]['log'] and 'open.' in f.reports[0]['result']: bad.append('wrong wording')
     if any(d==14 for d,*_ in got(f)) and ('gone' in name or 'already' in name): bad.append('tried a day it must leave alone')
     if len(f.reports)!=1: bad.append(f'{len(f.reports)} reports')
     else:
