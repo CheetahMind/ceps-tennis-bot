@@ -120,12 +120,21 @@ class HQ:
             return out["ok"]
         raise out.get("problem") or ScheduleProblem("HQ took too long to answer")
 
+    def ask(self, body, waits=(2, 5)):
+        for wait in (*waits, None):
+            try:
+                return self._ask(body, 15)
+            except ScheduleProblem:
+                if wait is None:
+                    raise
+                time.sleep(wait)
+
     def report(self, waits=(2, 5, 15, 30, 60)):
         """Returns a function that sends the night's result, trying again for about two minutes."""
         def send(body):
             for wait in (*waits, None):
                 try:
-                    return self._ask({"do": "report", **body}, 20)
+                    return self._ask({"do": "report", **body}, 20)   # a body with its own "do" keeps it
                 except ScheduleProblem:
                     if wait is None:
                         raise

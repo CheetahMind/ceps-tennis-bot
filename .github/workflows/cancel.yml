@@ -1,0 +1,34 @@
+name: Cancel tennis court
+
+# Started by HQ (Tennis page). What to cancel is not in here: the bot asks HQ, because this repo is public.
+on:
+  workflow_dispatch:
+
+# one at a time; apart from the nightly booking, which it never waits for or stops
+concurrency:
+  group: tennis-cancel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TZ: America/Halifax
+      CEPS_EMAIL: ${{ secrets.CEPS_EMAIL }}
+      CEPS_PASSWORD: ${{ secrets.CEPS_PASSWORD }}
+      HQ_TENNIS: ${{ secrets.HQ_TENNIS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Run the cancel bot
+        run: python cancel_tennis.py
