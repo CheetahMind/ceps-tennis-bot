@@ -85,7 +85,7 @@ def mine(page, days):
             hours = bot.parse_range(c["time"])
             if not hours:
                 raise Stop("CEPS's page looks different than expected.")
-            out[(d, n.split()[-1], hours[0])] = (hours[1], c["id"] if ours else "")
+            out[(d, n.split()[-1], hours[0])] = (hours[1] or 24 * 60, c["id"] if ours else "")
     return out
 
 
